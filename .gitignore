@@ -1,0 +1,23 @@
+# Vivado build & simulation outputs
+build/
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.str
+*.dcp
+*.bit
+*.hwh
+*.xsa
+
+# Rust / Cargo
+target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / Editor
+.DS_Store
+*.swp
