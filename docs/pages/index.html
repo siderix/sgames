@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (c) 2026 Wuqiong Zhao <wqzhao@ucsd.edu> -->
+<html lang="en" data-theme="0" data-scan="1" data-bgfx="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGAMES — 1080p30 FPGA Arcade Console Compiled with Siderix</title>
+  <meta name="description" content="SGAMES is an open-source 1920x1080 @ 30 Hz HDMI FPGA arcade console for TUL PYNQ-Z2 compiled from Rust to Verilog with Siderix.">
+  <style>
+    :root {
+      --bg-void: #050814;
+      --bg-deep: #040710;
+      --bg-navy: #0a1226;
+      --bg-panel: #111e3c;
+      --bg-select: #193260;
+      --bg-header: #0d1832;
+      --text: #e8f0ff;
+      --text-muted: #9bb0d4;
+      --text-dim: #52658c;
+      --accent: #00dff5;
+      --accent-soft: #45b8ff;
+      --emerald: #22e876;
+      --gold: #ffb01f;
+      --orange: #ff741a;
+      --crimson: #ff335c;
+      --pink: #ff56c2;
+      --violet: #8c52ff;
+      --border: rgba(0, 223, 245, 0.34);
+      --border-strong: rgba(0, 223, 245, 0.78);
+      --glow: 0 0 22px rgba(0, 223, 245, 0.22);
+      --glow-emerald: 0 0 18px rgba(34, 232, 118, 0.22);
+      --glow-gold: 0 0 18px rgba(255, 176, 31, 0.25);
+      --card-bg: rgba(10, 18, 38, 0.86);
+      --code-bg: rgba(4, 7, 16, 0.92);
+      --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="1"] {
+      --bg-void: #0d0702;
+      --bg-deep: #080401;
+      --bg-navy: #160c04;
+      --bg-panel: #221306;
+      --bg-select: #3b210a;
+      --bg-header: #1c1005;
+      --text: #ffe8b8;
+      --text-muted: #d9a05b;
+      --text-dim: #8c5a28;
+      --accent: #ffb833;
+      --accent-soft: #ffa224;
+      --emerald: #ffcc40;
+      --gold: #ffc02e;
+      --orange: #ff6b1a;
+      --crimson: #ff4724;
+      --pink: #ff7d45;
+      --violet: #cc6d2e;
+      --border: rgba(255, 184, 51, 0.34);
+      --border-strong: rgba(255, 184, 51, 0.82);
+      --glow: 0 0 24px rgba(255, 184, 51, 0.22);
+      --glow-emerald: 0 0 18px rgba(255, 204, 64, 0.22);
+      --glow-gold: 0 0 18px rgba(255, 192, 46, 0.26);
+      --card-bg: rgba(22, 12, 4, 0.88);
+      --code-bg: rgba(8, 4, 1, 0.94);
+    }
+
+    html[data-theme="2"] {
+      --bg-void: #020c06;
+      --bg-deep: #010804;
+      --bg-navy: #04160b;
+      --bg-panel: #082414;
+      --bg-select: #103d23;
+      --bg-header: #061c0f;
+      --text: #d6ffe6;
+      --text-muted: #7ed9a4;
+      --text-dim: #3a8c5e;
+      --accent: #19f0b8;
+      --accent-soft: #26e68a;
+      --emerald: #2bff57;
+      --gold: #9ee838;
+      --orange: #5ce04a;
+      --crimson: #33ffd6;
+      --pink: #6bff9e;
+      --violet: #28c778;
+      --border: rgba(25, 240, 184, 0.32);
+      --border-strong: rgba(43, 255, 87, 0.78);
+      --glow: 0 0 24px rgba(25, 240, 184, 0.2);
+      --glow-emerald: 0 0 18px rgba(43, 255, 87, 0.24);
+      --glow-gold: 0 0 18px rgba(158, 232, 56, 0.22);
+      --card-bg: rgba(4, 22, 11, 0.88);
+      --code-bg: rgba(1, 8, 4, 0.94);
+    }
+
+    html[data-theme="3"] {
+      --bg-void: #e6ecf7;
+      --bg-deep: #d3ddf0;
+      --bg-navy: #edf2fa;
+      --bg-panel: #dce5f5;
+      --bg-select: #bdd2f2;
+      --bg-header: #d0dcf0;
+      --text: #141f36;
+      --text-muted: #3d4f70;
+      --text-dim: #687a9e;
+      --accent: #0088b8;
+      --accent-soft: #1674db;
+      --emerald: #0ca651;
+      --gold: #cc7a00;
+      --orange: #de580b;
+      --crimson: #d91e48;
+      --pink: #cf2992;
+      --violet: #6734db;
+      --border: rgba(0, 136, 184, 0.32);
+      --border-strong: rgba(0, 136, 184, 0.82);
+      --glow: 0 6px 24px rgba(20, 31, 54, 0.1);
+      --glow-emerald: 0 4px 16px rgba(12, 166, 81, 0.14);
+      --glow-gold: 0 4px 16px rgba(204, 122, 0, 0.15);
+      --card-bg: rgba(237, 242, 250, 0.92);
+      --code-bg: rgba(211, 221, 240, 0.86);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-void);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Layer 0 procedural FPGA background canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Hardware CRT scanline overlay */
+    #scanline-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.24) 2px,
+        rgba(0, 0, 0, 0.24) 4px
+      );
+    }
+    html[data-scan="1"] #scanline-overlay { opacity: 0.35; }
+    html[data-scan="2"] #scanline-overlay { opacity: 0.78; }
+    html[data-theme="3"][data-scan="1"] #scanline-overlay { opacity: 0.18; }
+    html[data-theme="3"][data-scan="2"] #scanline-overlay { opacity: 0.42; }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky Arcade OS Topbar */
+    .os-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-header) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent);
+      box-shadow: var(--glow);
+    }
+    .os-topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .os-brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      font-family: var(--mono);
+      line-height: 1.2;
+    }
+    .os-brand-main {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.1em;
+    }
+    .os-brand-sub {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+    }
+    .os-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .os-tab {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.38rem 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--bg-navy);
+      transition: all 0.16s ease;
+    }
+    .os-tab:hover, .os-tab.active {
+      color: var(--gold);
+      border-color: var(--accent);
+      background: var(--bg-select);
+      box-shadow: var(--glow);
+    }
+    .os-hw-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .hw-pill {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 0.36rem 0.62rem;
+      transition: all 0.15s ease;
+    }
+    .hw-pill span { color: var(--gold); }
+    .hw-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-select);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 4rem;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 1.2rem 0 2.4rem;
+    }
+    .marquee-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+    }
+    #sgames-marquee {
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 32%, transparent));
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+    .hero-lead {
+      max-width: 780px;
+      margin: 0 auto 0.8rem;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .hero-credit {
+      max-width: 720px;
+      margin: 0 auto 1.55rem;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+    .hero-credit strong { color: var(--accent); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      padding: 0.72rem 1.25rem;
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      background: var(--bg-navy);
+      transition: all 0.16s ease;
+    }
+    .btn:hover {
+      background: var(--bg-select);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: var(--glow);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #040710;
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .btn-primary:hover {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #040710;
+      box-shadow: var(--glow-emerald);
+    }
+
+    /* Interactive HDMI Monitor Bezel */
+    .monitor-frame {
+      background: var(--card-bg);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--glow);
+      padding: 0.95rem;
+      text-align: left;
+    }
+    .monitor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .monitor-leds {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      display: inline-block;
+    }
+    .monitor-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+    .chan-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.52rem;
+      transition: all 0.14s ease;
+    }
+    .chan-btn:hover { color: var(--text); border-color: var(--accent); }
+    .chan-btn.active {
+      color: #040710;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .monitor-screen {
+      position: relative;
+      background: #000;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 9;
+    }
+    .monitor-screen img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: auto;
+    }
+    .monitor-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.45);
+    }
+    .monitor-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .monitor-caption strong { color: var(--gold); }
+    .monitor-nav {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .mini-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.58rem;
+    }
+    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Stat Ribbon */
+    .stat-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1.5rem 0 3rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1rem;
+      font-family: var(--mono);
+    }
+    .stat-val {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-card:nth-child(2) .stat-val { color: var(--emerald); }
+    .stat-card:nth-child(3) .stat-val { color: var(--gold); }
+    .stat-card:nth-child(4) .stat-val { color: var(--pink); }
+    .stat-card:nth-child(5) .stat-val { color: var(--violet); }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      text-transform: uppercase;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 3.4rem;
+      scroll-margin-top: 4.5rem;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+    .sec-title {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* Interactive Settings Panel (mirrors [2] SETTINGS) */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    .arcade-panel {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-strong);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--glow);
+    }
+    .arcade-panel-hdr {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin: 0 0 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.42rem;
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .setting-row:hover {
+      background: var(--bg-select);
+      border-color: var(--gold);
+    }
+    .setting-row.static { cursor: default; opacity: 0.88; }
+    .setting-row.static:hover { background: var(--bg-navy); border-color: var(--border); }
+    .setting-name { color: var(--text); font-weight: 700; }
+    .setting-val { color: var(--gold); font-weight: 700; }
+
+    /* 16-Hue Hardware Beveled Crystal Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .crystal-box {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      border-top: 4px solid var(--c-hi);
+      border-left: 4px solid var(--c-hi);
+      border-right: 4px solid var(--c-lo);
+      border-bottom: 4px solid var(--c-lo);
+      background: var(--c-mid);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease;
+    }
+    .swatch-item:hover .crystal-box { transform: scale(1.1); }
+    .settings-shot {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      margin-top: 0.85rem;
+    }
+
+    /* Game Cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.1rem;
+    }
+    .game-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .game-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .game-card:hover .game-thumb img { transform: scale(1.03); }
+    .game-badge {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.18rem 0.48rem;
+      background: rgba(4, 7, 16, 0.86);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .game-body {
+      padding: 0.9rem 1rem 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .game-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+    }
+    .game-title {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .game-mode {
+      font-size: 0.68rem;
+      padding: 0.14rem 0.44rem;
+      border: 1px solid var(--border);
+      color: var(--emerald);
+      background: var(--bg-navy);
+    }
+    .game-desc {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .game-keys {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border);
+    }
+    .game-keys strong { color: var(--text); }
+
+    /* Interactive USB Keyboard Matrix ([3] SYSTEM / KEY TEST) */
+    .kbd-panel {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .kbd-panel { grid-template-columns: 1fr; }
+    }
+    .keycap-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .keycap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+    .keycap {
+      user-select: none;
+      cursor: pointer;
+      min-width: 46px;
+      padding: 0.46rem 0.62rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--bg-navy);
+      border: 1.5px solid var(--border);
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35);
+      transition: all 0.08s ease;
+    }
+    .keycap.wide { min-width: 82px; }
+    .keycap.space { min-width: 148px; }
+    .keycap.pressed {
+      color: #040710;
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: var(--glow-emerald);
+      transform: translateY(1px);
+    }
+    .reg-readout {
+      font-family: var(--mono);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .reg-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      padding: 0.22rem 0;
+      border-bottom: 1px dotted var(--border);
+    }
+    .reg-line:last-child { border-bottom: none; }
+    .reg-k { color: var(--text-muted); }
+    .reg-v { color: var(--gold); font-weight: 800; }
+
+    /* Hardware Pipeline + Utilization */
+    .hw-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 900px) {
+      .hw-grid { grid-template-columns: 1fr; }
+    }
+    .util-item {
+      margin-bottom: 0.9rem;
+      font-family: var(--mono);
+    }
+    .util-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.28rem;
+    }
+    .util-top span:first-child { color: var(--text); font-weight: 700; }
+    .util-top span:last-child { color: var(--gold); }
+    .util-track {
+      height: 11px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .util-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      box-shadow: var(--glow);
+    }
+    .util-sub {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+    .pipe-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+    .report-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+    .report-chip {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.28rem 0.56rem;
+      border: 1px solid var(--border);
+      background: var(--bg-navy);
+    }
+    .report-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Terminal Deploy Cards */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+    .term-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .term-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .copy-btn {
+      appearance: none;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+    }
+    .copy-btn:hover { color: var(--gold); border-color: var(--gold); }
+    pre.term-code {
+      margin: 0;
+      padding: 0.75rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text);
+      overflow-x: auto;
+      line-height: 1.48;
+    }
+    .term-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--border);
+      background: color-mix(in srgb, var(--bg-header) 92%, transparent);
+      padding: 1.8rem 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { color: var(--gold); text-decoration: underline; }
+
+    /* Fullscreen Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 12, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      gap: 0.75rem;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 96vw;
+      max-height: 82vh;
+      border: 2px solid var(--accent);
+      box-shadow: var(--glow);
+    }
+    .lb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: min(1100px, 96vw);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #e8f0ff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="scanline-overlay" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="os-topbar">
+      <div class="os-topbar-inner">
+        <a class="os-brand" href="#top">
+          <span class="os-brand-main">SGAMES // SIDERIX FPGA ARCADE</span>
+          <span class="os-brand-sub">PYNQ-Z2 EDITION * 1920X1080P30</span>
+        </a>
+        <nav class="os-tabs" aria-label="Primary sections">
+          <a class="os-tab active" href="#games">[1] GAMES</a>
+          <a class="os-tab" href="#settings">[2] SETTINGS</a>
+          <a class="os-tab" href="#system">[3] SYSTEM / KEY TEST</a>
+          <a class="os-tab" href="#hardware">[4] SILICON</a>
+          <a class="os-tab" href="#deploy">[5] DEPLOY</a>
+        </nav>
+        <div class="os-hw-toggles">
+          <button class="hw-pill" id="btn-theme" type="button" title="Cycle FPGA hardware color theme (Shortcut: T)">THEME: <span id="lbl-theme">CYBER NEON</span></button>
+          <button class="hw-pill" id="btn-scan" type="button" title="Cycle CRT scanlines">SCAN: <span id="lbl-scan">SUBTLE</span></button>
+          <button class="hw-pill" id="btn-bgfx" type="button" title="Cycle Layer-0 background FX">BG: <span id="lbl-bgfx">STARS</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="marquee-wrap">
+          <canvas id="sgames-marquee" width="760" height="108" aria-label="SGAMES beveled pixel logo"></canvas>
+        </div>
+        <div class="hero-eyebrow">100% FPGA ARCADE CONSOLE * POWERED BY SIDERIX</div>
+        <p class="hero-lead">
+          An open-source, standalone <strong>1920×1080 @ 30 Hz HDMI FPGA arcade console</strong> for the
+          <strong>TUL PYNQ-Z2 (<code>xc7z020clg400-1</code>)</strong>, compiled from Rust to synthesizable Verilog with
+          <a href="https://siderix.io" style="color:var(--accent);font-weight:700;text-decoration:none;">Siderix</a>.
+          Arcade OS, live hardware settings, game physics, AI opponents, tilemap/sprite PPU, and 3-lane DVI 1.0 TMDS
+          execute directly in FPGA programmable logic with <strong>zero ARM game logic</strong>.
+        </p>
+        <p class="hero-credit">
+          Agentically generated and tested in hours with the <strong>Google Gemini Neon</strong> model in <strong>Antigravity</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/siderix/sgames/releases/tag/v1.0.0">Download v1.0.0 PYNQ-Z2 Bundle</a>
+          <a class="btn" href="https://github.com/siderix/sgames">View RTL &amp; Source on GitHub</a>
+          <a class="btn" href="#settings">Try Live Hardware Themes</a>
+        </div>
+
+        <!-- Interactive 1080p HDMI Monitor Showcase -->
+        <div class="monitor-frame">
+          <div class="monitor-bar">
+            <div class="monitor-leds">
+              <span class="led-dot"></span>
+              <span>HDMI OUT &middot; 1920&times;1080 @ 30.00 Hz &middot; VIVADO XSIM TMDS CAPTURE</span>
+            </div>
+            <div class="monitor-channels" id="monitor-channels"></div>
+          </div>
+          <div class="monitor-screen" id="monitor-screen" title="Click to open 1920x1080 fullscreen lightbox">
+            <img id="monitor-img" src="./assets/menu_home.png" alt="SGAMES 1920x1080 HDMI capture">
+          </div>
+          <div class="monitor-footer">
+            <div class="monitor-caption" id="monitor-caption">
+              <strong>[1] GAMES DASHBOARD</strong> &mdash; Two-pane Full-HD Arcade OS with live dioramas and Top-3 FPGA high scores.
+            </div>
+            <div class="monitor-nav">
+              <button class="mini-btn" id="btn-prev-shot" type="button">&larr; PREV</button>
+              <button class="mini-btn" id="btn-next-shot" type="button">NEXT &rarr;</button>
+              <button class="mini-btn" id="btn-zoom-shot" type="button">FULLSCREEN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-ribbon">
+          <div class="stat-card">
+            <div class="stat-val">40.82%</div>
+            <div class="stat-label">21,718 / 53,200 Slice LUTs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">0.414 ms</div>
+            <div class="stat-label">Peak Frame / 33.33 ms Budget</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">+0.403 ns</div>
+            <div class="stat-label">Post-Route WNS @ 74.25 MHz</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">0 DSP</div>
+            <div class="stat-label">17.0 BRAM36 (12.14%) &middot; 0 CDC Err</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">64.28M px</div>
+            <div class="stat-label">31/31 Xsim TMDS Frames Bit-Exact</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [2] LIVE HARDWARE SETTINGS SHOWCASE -->
+      <section id="settings">
+        <div class="sec-head">
+          <h2 class="sec-title">[2] Live Hardware Settings &amp; 4-Theme Palette LUT</h2>
+          <span class="sec-tag">CLICK TOP 3 ROWS TO DRIVE THIS PAGE LIVE</span>
+        </div>
+
+        <div class="settings-grid">
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>[2] SETTINGS &mdash; HARDWARE CONSOLE CONTROLS</span>
+              <span id="panel-theme-tag">CYBER NEON</span>
+            </div>
+            <div class="setting-row" id="row-theme" role="button" tabindex="0">
+              <span class="setting-name">&gt; COLOR THEME</span>
+              <span class="setting-val">&lt; <span id="val-theme">CYBER NEON</span> &gt;</span>
+            </div>
+            <div class="setting-row" id="row-scan" role="button" tabindex="0">
+              <span class="setting-name">&gt; CRT SCANLINES</span>
+              <span class="setting-val">&lt; <span id="val-scan">SUBTLE</span> &gt;</span>
+            </div>
+            <div class="setting-row" id="row-bgfx" role="button" tabindex="0">
+              <span class="setting-name">&gt; BACKGROUND FX</span>
+              <span class="setting-val">&lt; <span id="val-bgfx">PARALLAX STARS</span> &gt;</span>
+            </div>
+            <div class="setting-row static">
+              <span class="setting-name">&nbsp;&nbsp;DIFFICULTY</span>
+              <span class="setting-val">CASUAL / ARCADE / PRO</span>
+            </div>
+            <div class="setting-row static">
+              <span class="setting-name">&nbsp;&nbsp;GAME SPEED</span>
+              <span class="setting-val">SLOW / NORMAL / FAST / TURBO</span>
+            </div>
+            <div class="setting-row static">
+              <span class="setting-name">&nbsp;&nbsp;STARTING LIVES</span>
+              <span class="setting-val">3 LIVES / 5 LIVES / 1 LIFE</span>
+            </div>
+            <div class="setting-row static">
+              <span class="setting-name">&nbsp;&nbsp;SERPENT BORDER &amp; GHOST</span>
+              <span class="setting-val">WALLS/WRAP &middot; GHOST ON/OFF</span>
+            </div>
+            <div class="setting-row static">
+              <span class="setting-name">&nbsp;&nbsp;KEY REPEAT (DAS) &amp; LEDS</span>
+              <span class="setting-val">RELAXED/STD/PRO &middot; REACTIVE PWM</span>
+            </div>
+
+            <img class="settings-shot" data-shot="1" src="./assets/settings_amber_crt.png" alt="SGAMES Settings tab native 1920x1080 Amber CRT capture">
+          </div>
+
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>16-HUE HARDWARE CRYSTAL SWATCHES</span>
+              <span>3-SHADE RGB888</span>
+            </div>
+            <p style="margin:0 0 0.9rem;font-size:0.86rem;color:var(--text-muted);">
+              Exact 3-shade RGB888 beveled crystal entries (<code>shadow / core / specular</code>) pulled verbatim
+              from the FPGA PPU palette table. Switch the color theme above to watch all 16 hardware crystals transform instantly.
+            </p>
+            <div class="swatch-grid" id="swatch-grid"></div>
+            <div class="reg-readout" style="margin-bottom:0;">
+              <div class="reg-line"><span class="reg-k">ACTIVE THEME</span><span class="reg-v" id="swatch-theme-name">0 &middot; CYBER NEON</span></div>
+              <div class="reg-line"><span class="reg-k">CRT SCANLINES</span><span class="reg-v" id="swatch-scan-name">1 &middot; SUBTLE</span></div>
+              <div class="reg-line"><span class="reg-k">LAYER-0 BG FX</span><span class="reg-v" id="swatch-bg-name">0 &middot; PARALLAX STARS</span></div>
+              <div class="reg-line"><span class="reg-k">LUT STORAGE</span><span class="reg-v">256 FG + 64 BG WORDS</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [1] ARCADE ROSTER -->
+      <section id="games">
+        <div class="sec-head">
+          <h2 class="sec-title">[1] Arcade Modules &amp; OS Views</h2>
+          <span class="sec-tag">6 PLAYABLE GAMES + PAUSE OVERLAY &middot; CLICK ANY SCREEN TO ZOOM</span>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <div class="game-thumb" data-shot="3">
+              <span class="game-badge">HOTKEY 1</span>
+              <img src="./assets/neon_serpent.png" alt="Neon Serpent 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">NEON SERPENT</h3>
+                <span class="game-mode">1P ARCADE</span>
+              </div>
+              <p class="game-desc">56&times;50 tactical arena with 2-deep turn buffering, ruby energy orbs (+10), timed golden star-orbs (+50), and live Walls or Wrap border mode.</p>
+              <div class="game-keys"><strong>KEYS:</strong> Arrows / WASD steer &middot; P/Esc pause &middot; R restart</div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-thumb" data-shot="4">
+              <span class="game-badge">HOTKEY 2</span>
+              <img src="./assets/prism_stack.png" alt="Prism Stack 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">PRISM STACK</h3>
+                <span class="game-mode">1P PUZZLE</span>
+              </div>
+              <p class="game-desc">10&times;20 crystal well rendered at 48&times;48 native pixels per cell, 7-shape shuffled bag, CW/CCW wall-kick rotation, ghost landing guide, and hard drop.</p>
+              <div class="game-keys"><strong>KEYS:</strong> &larr;/&rarr; move &middot; Up/X CW &middot; Z CCW &middot; Space drop</div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-thumb" data-shot="5">
+              <span class="game-badge">HOTKEY 3</span>
+              <img src="./assets/opal_volley.png" alt="Opal Volley 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">OPAL VOLLEY</h3>
+                <span class="game-mode">1P ACTION</span>
+              </div>
+              <p class="game-desc">12&times;7 beveled crystal wall with 2-HP armored blocks and crack states, smooth 1-pixel 160&times;32 sprite paddle, and motion-trailed plasma orb physics.</p>
+              <div class="game-keys"><strong>KEYS:</strong> &larr;/&rarr; or A/D paddle &middot; Space launch orb</div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-thumb" data-shot="6">
+              <span class="game-badge">HOTKEY 4</span>
+              <img src="./assets/void_swarm.png" alt="Void Swarm 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">VOID SWARM</h3>
+                <span class="game-mode">1P SHOOTER</span>
+              </div>
+              <p class="game-desc">5&times;11 marching geometric drone formations (Recon, Interceptor, Carrier), 4 destructible hex energy shields, twin-barrel cannon, and bonus mothership.</p>
+              <div class="game-keys"><strong>KEYS:</strong> &larr;/&rarr; or A/D strafe &middot; Space / Up fire</div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-thumb" data-shot="7">
+              <span class="game-badge">HOTKEY 5</span>
+              <img src="./assets/rally.png" alt="Rally 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">RALLY</h3>
+                <span class="game-mode">1P AI / 2P LOCAL</span>
+              </div>
+              <p class="game-desc">32&times;128 vertical energy paddles with spin control, rally acceleration, motion trails, and first-to-9 scoring against FPGA AI or a second local player.</p>
+              <div class="game-keys"><strong>KEYS:</strong> P1 W/S &middot; P2 &uarr;/&darr; &middot; Tab toggles 1P/2P</div>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-thumb" data-shot="8">
+              <span class="game-badge">HOTKEY 6</span>
+              <img src="./assets/grid_racer.png" alt="Grid Racer 1920x1080 gameplay" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3 class="game-title">GRID RACER</h3>
+                <span class="game-mode">1P AI / 2P LOCAL</span>
+              </div>
+              <p class="game-desc">112&times;54 neon beam-trail arena with rechargeable boost gauges, first-to-5 rounds, and an FPGA lookahead AI opponent or head-to-head 2P mode.</p>
+              <div class="game-keys"><strong>KEYS:</strong> P1 WASD+LShift &middot; P2 Arrows+Space/RShift</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- [3] INTERACTIVE USB KEYBOARD MATRIX -->
+      <section id="system">
+        <div class="sec-head">
+          <h2 class="sec-title">[3] System Telemetry &amp; Live USB Key Test</h2>
+          <span class="sec-tag">PRESS REAL KEYS OR CLICK KEYCAPS TO SEE LIVE KEY_STATE</span>
+        </div>
+
+        <div class="kbd-panel">
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>LIVE USB KEYBOARD MATRIX (DIRECT FPGA KEY_STATE)</span>
+              <span>AXI-GPIO 0x4120_0000</span>
+            </div>
+            <div class="keycap-rows" id="keycap-matrix">
+              <div class="keycap-row">
+                <div class="keycap" data-bit="10" data-codes="Escape">ESC</div>
+                <div class="keycap" data-bit="18" data-codes="Digit1">1</div>
+                <div class="keycap" data-bit="19" data-codes="Digit2">2</div>
+                <div class="keycap" data-bit="20" data-codes="Digit3">3</div>
+                <div class="keycap" data-bit="21" data-codes="Digit4">4</div>
+                <div class="keycap" data-bit="22" data-codes="Digit5">5</div>
+                <div class="keycap" data-bit="23" data-codes="Digit6">6</div>
+              </div>
+              <div class="keycap-row">
+                <div class="keycap wide" data-bit="15" data-codes="Tab">TAB</div>
+                <div class="keycap" data-bit="4" data-codes="KeyW">W</div>
+                <div class="keycap" data-bit="12" data-codes="KeyR">R</div>
+                <div class="keycap" data-bit="11" data-codes="KeyP">P</div>
+                <div class="keycap wide" data-bit="9" data-codes="Enter,NumpadEnter">ENTER</div>
+              </div>
+              <div class="keycap-row">
+                <div class="keycap" data-bit="6" data-codes="KeyA">A</div>
+                <div class="keycap" data-bit="5" data-codes="KeyS">S</div>
+                <div class="keycap" data-bit="7" data-codes="KeyD">D</div>
+                <div class="keycap" data-bit="13" data-codes="KeyZ">Z</div>
+                <div class="keycap" data-bit="14" data-codes="KeyX">X</div>
+                <div class="keycap" data-bit="0" data-codes="ArrowUp">&uarr;</div>
+              </div>
+              <div class="keycap-row">
+                <div class="keycap wide" data-bit="16" data-codes="ShiftLeft">LSHIFT</div>
+                <div class="keycap space" data-bit="8" data-codes="Space">SPACE</div>
+                <div class="keycap wide" data-bit="17" data-codes="ShiftRight">RSHIFT</div>
+                <div class="keycap" data-bit="2" data-codes="ArrowLeft">&larr;</div>
+                <div class="keycap" data-bit="1" data-codes="ArrowDown">&darr;</div>
+                <div class="keycap" data-bit="3" data-codes="ArrowRight">&rarr;</div>
+              </div>
+            </div>
+            <p style="margin:0.85rem 0 0;font-size:0.82rem;color:var(--text-muted);">
+              Matches the exact 24-bit bitmask written by <code>sw/sgames_kbd.py</code> to Xilinx <code>axi_gpio:2.0</code>
+              (<code>kbd_gpio</code>). Onboard PYNQ-Z2 <code>BTN[0..3]</code> also drive directions and pair chords directly in PL.
+            </p>
+          </div>
+
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>LIVE REGISTER SNAPSHOT</span>
+              <span>VERSION 0x53471080</span>
+            </div>
+            <div class="reg-readout">
+              <div class="reg-line"><span class="reg-k">KEY_STATE (0x4120_0000)</span><span class="reg-v" id="live-key-hex">0x00000000</span></div>
+              <div class="reg-line"><span class="reg-k">VERSION   (0x4121_0000)</span><span class="reg-v">0x53471080</span></div>
+              <div class="reg-line"><span class="reg-k">PIXEL CLOCK</span><span class="reg-v">74.250 MHz</span></div>
+              <div class="reg-line"><span class="reg-k">SERDES 5x DDR</span><span class="reg-v">371.250 MHz</span></div>
+              <div class="reg-line"><span class="reg-k">CORE MENU EXEC</span><span class="reg-v">26,570 cc (0.358 ms)</span></div>
+            </div>
+            <img class="settings-shot" style="margin-top:0;" data-shot="2" src="./assets/system_key_test.png" alt="SGAMES System and Key Test 1920x1080 capture">
+          </div>
+        </div>
+      </section>
+
+      <!-- [4] HARDWARE ARCHITECTURE & SILICON SIGNOFF -->
+      <section id="hardware">
+        <div class="sec-head">
+          <h2 class="sec-title">[4] FPGA Architecture &amp; Post-Route Silicon</h2>
+          <span class="sec-tag">VIVADO 2025.2 &middot; XC7Z020CLG400-1 &middot; ZERO UNSAFE CDC</span>
+        </div>
+
+        <div class="hw-grid">
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>SINGLE-DOMAIN 74.25 MHz DATAFLOW PIPELINE</span>
+              <span>siderix.io IP</span>
+            </div>
+            <svg class="pipe-svg" viewBox="0 0 640 245" role="img" aria-label="SGAMES FPGA hardware pipeline diagram">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <g style="color:var(--accent);font-family:var(--mono);font-size:11px;font-weight:700;">
+                <!-- Row 1: PS input -->
+                <rect x="12" y="14" width="166" height="58" rx="3" fill="var(--bg-navy)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="95" y="36" text-anchor="middle" fill="var(--gold)">USB KEYBOARD</text>
+                <text x="95" y="54" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">PS evdev &rarr; axi_gpio</text>
+
+                <line x1="178" y1="43" x2="220" y2="43" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="224" y="14" width="190" height="58" rx="3" fill="var(--bg-panel)" stroke="var(--emerald)" stroke-width="1.8"/>
+                <text x="319" y="36" text-anchor="middle" fill="var(--emerald)">sgames_core.v</text>
+                <text x="319" y="54" text-anchor="middle" fill="var(--text)" font-size="9.5">OS + 6 Games &middot; 0.066–0.414 ms</text>
+
+                <line x1="414" y1="43" x2="456" y2="43" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="460" y="14" width="168" height="58" rx="3" fill="var(--bg-navy)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="544" y="36" text-anchor="middle" fill="var(--gold)">1 RAMB36</text>
+                <text x="544" y="54" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">Shared 632-word game_ram</text>
+
+                <!-- Vertical down to Video -->
+                <line x1="319" y1="72" x2="319" y2="112" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="330" y="96" fill="var(--gold)" font-size="9.5">Sparse PPU Cmd Stream</text>
+
+                <!-- Row 2: II=1 Video + HDMI -->
+                <rect x="12" y="116" width="166" height="62" rx="3" fill="var(--bg-navy)" stroke="var(--border)" stroke-width="1.5"/>
+                <text x="95" y="140" text-anchor="middle" fill="var(--pink)">BTN[3:0] / SW[1:0]</text>
+                <text x="95" y="158" text-anchor="middle" fill="var(--text-muted)" font-size="9.5">2-FF Sync + HW Debounce</text>
+
+                <line x1="178" y1="147" x2="220" y2="147" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="224" y="116" width="190" height="62" rx="3" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="1.8"/>
+                <text x="319" y="138" text-anchor="middle" fill="var(--accent)">sgames_video.v (II=1)</text>
+                <text x="319" y="154" text-anchor="middle" fill="var(--text)" font-size="9.5">120&times;68 Tilemap + 48 Sprites</text>
+                <text x="319" y="169" text-anchor="middle" fill="var(--text-muted)" font-size="9">4 Themes + CRT + DVI TMDS</text>
+
+                <line x1="414" y1="147" x2="456" y2="147" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+
+                <rect x="460" y="116" width="168" height="62" rx="3" fill="var(--bg-navy)" stroke="var(--gold)" stroke-width="1.8"/>
+                <text x="544" y="140" text-anchor="middle" fill="var(--gold)">HDMI OUT 1080p30</text>
+                <text x="544" y="158" text-anchor="middle" fill="var(--text)" font-size="9.5">8&times; OSERDESE2 + OBUFDS</text>
+
+                <!-- Telemetry bar -->
+                <rect x="12" y="198" width="616" height="36" rx="3" fill="var(--code-bg)" stroke="var(--border)" stroke-width="1.2"/>
+                <text x="320" y="220" text-anchor="middle" fill="var(--text-muted)" font-size="10">
+                  VBLANK 30.00 Hz Tick &middot; 0-Skew Atomic Telemetry &middot; clk_pix = 74.250 MHz &middot; clk_ser = 371.250 MHz
+                </text>
+              </g>
+            </svg>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">
+              Two Siderix-compiled Verilog modules (<code>sgames_core.v</code> and <code>sgames_video.v</code>) compile cleanly
+              in one unit with zero module collisions, paired with only 3 thin board/CDC leaf files. Double-buffered tilemaps
+              and active-video pre-clear eliminate VBLANK stalls and frame tearing without DDR VDMA.
+            </p>
+          </div>
+
+          <div class="arcade-panel">
+            <div class="arcade-panel-hdr">
+              <span>POST-ROUTE UTILIZATION &amp; TIMING</span>
+              <span>PYNQ-Z2 (Z7020)</span>
+            </div>
+
+            <div class="util-item">
+              <div class="util-top"><span>Slice LUTs</span><span>21,718 / 53,200 (40.82%)</span></div>
+              <div class="util-track"><div class="util-fill" style="width:40.82%;"></div></div>
+              <div class="util-sub">sgames_core: 17,166 &middot; sgames_video: 3,111 &middot; PS/AXI/glue: 1,441</div>
+            </div>
+
+            <div class="util-item">
+              <div class="util-top"><span>Slice Registers (FFs)</span><span>16,588 / 106,400 (15.59%)</span></div>
+              <div class="util-track"><div class="util-fill" style="width:15.59%;"></div></div>
+              <div class="util-sub">0 latches &middot; sgames_core: 10,961 &middot; sgames_video: 2,306</div>
+            </div>
+
+            <div class="util-item">
+              <div class="util-top"><span>Block RAM Tiles</span><span>17.0 / 140 (12.14%)</span></div>
+              <div class="util-track"><div class="util-fill" style="width:12.14%;"></div></div>
+              <div class="util-sub">13 RAMB36E1 + 8 RAMB18E1 &middot; sgames_core: 3.5 &middot; sgames_video: 13.5</div>
+            </div>
+
+            <div class="util-item">
+              <div class="util-top"><span>DSP48E1 Slices</span><span>0 / 220 (0.00%)</span></div>
+              <div class="util-track"><div class="util-fill" style="width:1.2%;"></div></div>
+              <div class="util-sub">Pure integer/fixed-point fabric &middot; 100% DSPs free</div>
+            </div>
+
+            <div class="util-item" style="margin-bottom:0.4rem;">
+              <div class="util-top"><span>Peak Frame Compute Budget</span><span>0.414 ms / 33.333 ms (1.24%)</span></div>
+              <div class="util-track"><div class="util-fill" style="width:4%;"></div></div>
+              <div class="util-sub">WNS +0.403 ns (76.54 MHz) &middot; WHS +0.011 ns &middot; 0 DRC err &middot; 0 unsafe CDC</div>
+            </div>
+
+            <div class="report-links">
+              <a class="report-chip" href="./reports/utilization.rpt">utilization.rpt</a>
+              <a class="report-chip" href="./reports/timing_summary.rpt">timing_summary.rpt</a>
+              <a class="report-chip" href="./reports/drc.rpt">drc.rpt</a>
+              <a class="report-chip" href="./reports/cdc.rpt">cdc.rpt</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [5] DEPLOY & REBUILD -->
+      <section id="deploy">
+        <div class="sec-head">
+          <h2 class="sec-title">[5] Quick Deploy, Standalone Sim &amp; Vivado Build</h2>
+          <span class="sec-tag">SELF-CONTAINED GPL-3.0-OR-LATER REPO</span>
+        </div>
+
+        <div class="deploy-grid">
+          <div class="term-card">
+            <div class="term-hdr">
+              <span>1. RUN ON PYNQ-Z2</span>
+              <button class="copy-btn" data-copy="cmd-deploy" type="button">COPY</button>
+            </div>
+            <pre class="term-code" id="cmd-deploy">unzip sgames_pynq_z2_release.zip -d /opt/sgames
+sudo /usr/local/share/pynq-venv/bin/python3 \
+  /opt/sgames/sgames_kbd.py --status</pre>
+            <p class="term-note">Plug HDMI OUT + USB keyboard into PYNQ-Z2. Install <code>sw/sgames.service</code> for automatic boot startup.</p>
+          </div>
+
+          <div class="term-card">
+            <div class="term-hdr">
+              <span>2. STANDALONE RTL SIMULATION</span>
+              <button class="copy-btn" data-copy="cmd-sim" type="button">COPY</button>
+            </div>
+            <pre class="term-code" id="cmd-sim">git clone https://github.com/siderix/sgames.git
+cd sgames
+./sim/run_sim.sh          # Vivado Xsim 1080p30
+./sim/run_sim.sh iverilog # Icarus Verilog smoke</pre>
+            <p class="term-note">Compiles <code>rtl/sgames_core.v</code> + <code>rtl/sgames_video.v</code> in a single compilation unit with golden TMDS CRC check.</p>
+          </div>
+
+          <div class="term-card">
+            <div class="term-hdr">
+              <span>3. REBUILD BITSTREAM (VIVADO)</span>
+              <button class="copy-btn" data-copy="cmd-build" type="button">COPY</button>
+            </div>
+            <pre class="term-code" id="cmd-build">PYNQ_Z2_BOARD_REPO=/path/to/board-files \
+  ./scripts/run_build.sh build/pynq_z2 bitstream
+python3 scripts/check_repo.py</pre>
+            <p class="term-note">Reproduces the exact signed-off <code>sgames_pynq_z2.{bit,hwh,xsa}</code> directly from open-source Verilog.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          Copyright &copy; 2026 Wuqiong Zhao &lt;wqzhao@ucsd.edu&gt; &middot; Licensed under
+          <a href="https://github.com/siderix/sgames/blob/main/LICENSE">GPL-3.0-or-later</a>
+        </div>
+        <div>
+          <a href="https://siderix.io">Siderix</a> &middot;
+          <a href="https://github.com/siderix/sgames">GitHub</a> &middot;
+          <a href="https://github.com/siderix/sgames/releases/tag/v1.0.0">Release v1.0.0</a> &middot;
+          <a href="https://github.com/siderix/soru">SORU (5G O-RU)</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen 1080p Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="1920x1080 capture viewer">
+    <div class="lb-bar">
+      <span id="lb-caption">SGAMES Capture</span>
+      <div style="display:flex;gap:0.45rem;">
+        <button class="mini-btn" id="lb-prev" type="button">&larr; PREV</button>
+        <button class="mini-btn" id="lb-next" type="button">NEXT &rarr;</button>
+        <button class="mini-btn" id="lb-close" type="button">CLOSE [ESC]</button>
+      </div>
+    </div>
+    <img id="lb-img" src="./assets/menu_home.png" alt="Fullscreen 1920x1080 capture">
+  </div>
+
+  <script>
+    (function () {
+      // Exact 4 hardware RGB888 16-hue palettes [shadow, core, specular] from FPGA PPU LUT
+      const FG_PALETTES = [
+        [
+          ["#10182B","#E8F0FF","#FFFFFF"],["#1E2B44","#9BB0D4","#DCE8FF"],["#141E33","#52658C","#8BA0C8"],["#004E66","#00DFF5","#BDFBFF"],
+          ["#114273","#45B8FF","#C4EAFF"],["#152B75","#3A6BFF","#AFC7FF"],["#0C4F2B","#22E876","#B8FFD6"],["#2F5E10","#9CF536","#E3FFB8"],
+          ["#094742","#15C4B2","#A8FFF5"],["#665408","#FFE03D","#FFF8BD"],["#664106","#FFB01F","#FFE6A8"],["#6B2B08","#FF741A","#FFD0A8"],
+          ["#661024","#FF335C","#FFB8C9"],["#66164B","#FF56C2","#FFC4EA"],["#4D126E","#D238FF","#F0BAFF"],["#31186E","#8C52FF","#D6C2FF"]
+        ],
+        [
+          ["#241405","#FFE8B8","#FFF7E0"],["#2E1A07","#D9A05B","#F5CFA0"],["#241506","#8C5A28","#BD8548"],["#593005","#FFB833","#FFE8A8"],
+          ["#522B05","#FFA224","#FFD999"],["#4A2206","#E67E17","#FFC27A"],["#593906","#FFCC40","#FFF0B3"],["#614408","#FFE066","#FFF7CC"],
+          ["#472907","#D48B2A","#F7C97E"],["#664A08","#FFEB75","#FFFAD1"],["#613805","#FFC02E","#FFE8A3"],["#5E2405","#FF6B1A","#FFC299"],
+          ["#5C1508","#FF4724","#FFB3A3"],["#5C220A","#FF7D45","#FFC9B0"],["#542608","#E8823A","#FFC79E"],["#4A2108","#CC6D2E","#F5B387"]
+        ],
+        [
+          ["#061C0E","#D6FFE6","#F2FFF7"],["#0A2614","#7ED9A4","#C2F5D7"],["#082112","#3A8C5E","#73BF94"],["#064D3B","#19F0B8","#B8FFEC"],
+          ["#074A2B","#26E68A","#B8FFDB"],["#083D28","#1CC27A","#99F0C8"],["#09521B","#2BFF57","#C2FFCC"],["#24570A","#A8FF33","#E5FFB8"],
+          ["#064234","#12BD95","#9EF5E0"],["#3B590A","#D9FF4D","#F5FFBD"],["#2B4F0A","#9EE838","#DCFFA8"],["#1A4D14","#5CE04A","#C2FFB8"],
+          ["#0A4F38","#33FFD6","#C7FFF4"],["#144D28","#6BFF9E","#CCFFDD"],["#0C472E","#3BE89E","#B8FFE0"],["#093B22","#28C778","#A3F2C9"]
+        ],
+        [
+          ["#B8C4D9","#141F36","#09101E"],["#C5D0E3","#3D4F70","#1E2C47"],["#CDD7E8","#687A9E","#455678"],["#004B66","#0088B8","#45C8F5"],
+          ["#0E3D73","#1674DB","#6EB8FF"],["#152570","#2648DB","#7A97FF"],["#084F28","#0CA651","#5CE698"],["#2D590A","#54A814","#99E650"],
+          ["#074740","#0B9488","#4CD9CC"],["#6E5104","#C99400","#FFD24D"],["#6B4004","#CC7A00","#FFB84D"],["#702A06","#DE580B","#FF9C5E"],
+          ["#6B0D22","#D91E48","#FF7091"],["#6B124B","#CF2992","#FF7ACE"],["#4F0E70","#9B24D9","#D67AFF"],["#321470","#6734DB","#AE8AFF"]
+        ]
+      ];
+      const THEME_NAMES = ["CYBER NEON", "AMBER CRT", "EMERALD MATRIX", "SOLAR LIGHT"];
+      const SCAN_NAMES  = ["OFF", "SUBTLE", "CLASSIC"];
+      const BGFX_NAMES  = ["PARALLAX STARS", "NEON GRID", "CLEAN"];
+      const BGFX_SHORT  = ["STARS", "GRID", "CLEAN"];
+
+      const SHOTS = [
+        { key: "HOME",    src: "./assets/menu_home.png",          title: "[1] GAMES DASHBOARD",   desc: "Two-pane Full-HD Arcade OS with live game dioramas and Top-3 FPGA high scores." },
+        { key: "SET",     src: "./assets/settings_amber_crt.png", title: "[2] LIVE SETTINGS",     desc: "Amber CRT hardware palette with subtle CRT scanlines and 16 beveled crystal swatches." },
+        { key: "SYS",     src: "./assets/system_key_test.png",    title: "[3] SYSTEM / KEY TEST", desc: "Real-time FPGA telemetry, uptime clock, and live USB keyboard matrix." },
+        { key: "1",       src: "./assets/neon_serpent.png",       title: "1. NEON SERPENT",       desc: "56x50 arena, buffered turns, ruby (+10) & golden star (+50) orbs, Walls/Wrap mode." },
+        { key: "2",       src: "./assets/prism_stack.png",        title: "2. PRISM STACK",        desc: "10x20 crystal well (48x48 px cells), 7-shape bag, ghost guide, wall kicks, hard drop." },
+        { key: "3",       src: "./assets/opal_volley.png",        title: "3. OPAL VOLLEY",        desc: "12x7 beveled crystal wall with 2-HP armored blocks, sprite paddle, and trailed orb." },
+        { key: "4",       src: "./assets/void_swarm.png",         title: "4. VOID SWARM",         desc: "5x11 marching geometric drones, destructible hex energy shields, bonus mothership." },
+        { key: "5",       src: "./assets/rally.png",              title: "5. RALLY (1P / 2P)",    desc: "32x128 energy paddles, spin physics, rally acceleration, FPGA AI or 2P local." },
+        { key: "6",       src: "./assets/grid_racer.png",         title: "6. GRID RACER (1P/2P)", desc: "112x54 neon beam-trail arena with rechargeable boost gauges and lookahead AI." },
+        { key: "PAUSE",   src: "./assets/pause_overlay.png",      title: "IN-GAME PAUSE OVERLAY", desc: "Instant resume, restart, live theme & scanline cycling, or return to home." }
+      ];
+
+      let themeIdx = 0;
+      let scanIdx = 1;
+      let bgfxIdx = 0;
+      let shotIdx = 0;
+
+      // Pixel-brick SGAMES marquee font (5x6 glyphs matching menu_home.png)
+      const MARQUEE_GLYPHS = {
+        S: ["01111","10000","01110","00001","00001","11110"],
+        G: ["01111","10000","10011","10001","10001","01110"],
+        A: ["01110","10001","10001","11111","10001","10001"],
+        M: ["10001","11011","10101","10001","10001","10001"],
+        E: ["11111","10000","11110","10000","10000","11111"]
+      };
+      const MARQUEE_WORD = ["S", "G", "A", "M", "E", "S"];
+      const MARQUEE_HUES = [3, 4, 6, 10, 13, 15];
+
+      function drawMarquee() {
+        const c = document.getElementById("sgames-marquee");
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+        const pal = FG_PALETTES[themeIdx];
+        const cell = 15, gap = 2, letterGap = 24;
+        const totalW = MARQUEE_WORD.length * (5 * (cell + gap)) + (MARQUEE_WORD.length - 1) * letterGap;
+        let ox = Math.floor((c.width - totalW) / 2);
+        const oy = 4;
+
+        MARQUEE_WORD.forEach((ch, li) => {
+          const rows = MARQUEE_GLYPHS[ch];
+          const hue = pal[MARQUEE_HUES[li]];
+          const hueNext = pal[MARQUEE_HUES[(li + 1) % MARQUEE_HUES.length]];
+          for (let r = 0; r < rows.length; r++) {
+            const p = r >= 4 ? hueNext : hue;
+            for (let col = 0; col < rows[r].length; col++) {
+              if (rows[r][col] !== "1") continue;
+              const x = ox + col * (cell + gap);
+              const y = oy + r * (cell + gap);
+              ctx.fillStyle = p[1];
+              ctx.fillRect(x, y, cell, cell);
+              ctx.fillStyle = p[2];
+              ctx.fillRect(x, y, cell, 3);
+              ctx.fillRect(x, y, 3, cell);
+              ctx.fillStyle = p[0];
+              ctx.fillRect(x, y + cell - 3, cell, 3);
+              ctx.fillRect(x + cell - 3, y, 3, cell);
+            }
+          }
+          ox += 5 * (cell + gap) + letterGap;
+        });
+      }
+
+      function renderSwatches() {
+        const grid = document.getElementById("swatch-grid");
+        const pal = FG_PALETTES[themeIdx];
+        grid.innerHTML = "";
+        for (let i = 0; i < 16; i++) {
+          const [lo, mid, hi] = pal[i];
+          const el = document.createElement("div");
+          el.className = "swatch-item";
+          el.innerHTML =
+            `<div class="crystal-box" style="--c-lo:${lo};--c-mid:${mid};--c-hi:${hi};" title="Hue ${String(i).padStart(2,"0")}: ${lo} / ${mid} / ${hi}"></div>` +
+            `<span>${String(i).padStart(2, "0")}</span>`;
+          grid.appendChild(el);
+        }
+      }
+
+      function applyHardwareState() {
+        document.documentElement.setAttribute("data-theme", String(themeIdx));
+        document.documentElement.setAttribute("data-scan", String(scanIdx));
+        document.documentElement.setAttribute("data-bgfx", String(bgfxIdx));
+        document.getElementById("lbl-theme").textContent = THEME_NAMES[themeIdx];
+        document.getElementById("lbl-scan").textContent = SCAN_NAMES[scanIdx];
+        document.getElementById("lbl-bgfx").textContent = BGFX_SHORT[bgfxIdx];
+        document.getElementById("val-theme").textContent = THEME_NAMES[themeIdx];
+        document.getElementById("val-scan").textContent = SCAN_NAMES[scanIdx];
+        document.getElementById("val-bgfx").textContent = BGFX_NAMES[bgfxIdx];
+        document.getElementById("panel-theme-tag").textContent = THEME_NAMES[themeIdx];
+        document.getElementById("swatch-theme-name").textContent = `${themeIdx} · ${THEME_NAMES[themeIdx]}`;
+        document.getElementById("swatch-scan-name").textContent = `${scanIdx} · ${SCAN_NAMES[scanIdx]}`;
+        document.getElementById("swatch-bg-name").textContent = `${bgfxIdx} · ${BGFX_NAMES[bgfxIdx]}`;
+        drawMarquee();
+        renderSwatches();
+      }
+
+      function cycleTheme() { themeIdx = (themeIdx + 1) % 4; applyHardwareState(); }
+      function cycleScan()  { scanIdx  = (scanIdx + 1) % 3; applyHardwareState(); }
+      function cycleBgFx()  { bgfxIdx  = (bgfxIdx + 1) % 3; applyHardwareState(); }
+
+      document.getElementById("btn-theme").addEventListener("click", cycleTheme);
+      document.getElementById("btn-scan").addEventListener("click", cycleScan);
+      document.getElementById("btn-bgfx").addEventListener("click", cycleBgFx);
+      document.getElementById("row-theme").addEventListener("click", cycleTheme);
+      document.getElementById("row-scan").addEventListener("click", cycleScan);
+      document.getElementById("row-bgfx").addEventListener("click", cycleBgFx);
+
+      // Monitor channel selector + Lightbox
+      const chanBox = document.getElementById("monitor-channels");
+      SHOTS.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chan-btn" + (idx === 0 ? " active" : "");
+        b.textContent = s.key;
+        b.addEventListener("click", () => selectShot(idx));
+        chanBox.appendChild(b);
+      });
+
+      function selectShot(idx) {
+        shotIdx = (idx + SHOTS.length) % SHOTS.length;
+        const s = SHOTS[shotIdx];
+        const img = document.getElementById("monitor-img");
+        img.src = s.src;
+        img.alt = s.title;
+        document.getElementById("monitor-caption").innerHTML = `<strong>${s.title}</strong> &mdash; ${s.desc}`;
+        chanBox.querySelectorAll(".chan-btn").forEach((b, i) => b.classList.toggle("active", i === shotIdx));
+        if (document.getElementById("lightbox").classList.contains("open")) {
+          document.getElementById("lb-img").src = s.src;
+          document.getElementById("lb-caption").textContent = `${s.title} — ${s.desc}`;
+        }
+      }
+
+      function openLightbox(idx) {
+        if (typeof idx === "number") selectShot(idx);
+        const s = SHOTS[shotIdx];
+        document.getElementById("lb-img").src = s.src;
+        document.getElementById("lb-caption").textContent = `${s.title} — ${s.desc}`;
+        document.getElementById("lightbox").classList.add("open");
+      }
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+
+      document.getElementById("btn-prev-shot").addEventListener("click", () => selectShot(shotIdx - 1));
+      document.getElementById("btn-next-shot").addEventListener("click", () => selectShot(shotIdx + 1));
+      document.getElementById("btn-zoom-shot").addEventListener("click", () => openLightbox(shotIdx));
+      document.getElementById("monitor-screen").addEventListener("click", () => openLightbox(shotIdx));
+      document.getElementById("lb-prev").addEventListener("click", () => selectShot(shotIdx - 1));
+      document.getElementById("lb-next").addEventListener("click", () => selectShot(shotIdx + 1));
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+
+      document.querySelectorAll("[data-shot]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(Number(el.getAttribute("data-shot"))));
+      });
+
+      // Interactive USB Keyboard Matrix ([3] SYSTEM / KEY TEST)
+      const activeBits = new Set();
+      const codeToCap = new Map();
+      document.querySelectorAll(".keycap").forEach((cap) => {
+        const bit = Number(cap.getAttribute("data-bit"));
+        cap.getAttribute("data-codes").split(",").forEach((c) => codeToCap.set(c, { cap, bit }));
+        const press = () => { activeBits.add(bit); cap.classList.add("pressed"); updateKeyHex(); };
+        const release = () => { activeBits.delete(bit); cap.classList.remove("pressed"); updateKeyHex(); };
+        cap.addEventListener("pointerdown", press);
+        cap.addEventListener("pointerup", release);
+        cap.addEventListener("pointerleave", release);
+      });
+
+      function updateKeyHex() {
+        let mask = 0;
+        activeBits.forEach((b) => { mask |= (1 << b); });
+        document.getElementById("live-key-hex").textContent =
+          "0x" + (mask >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        const lbOpen = document.getElementById("lightbox").classList.contains("open");
+        if (lbOpen) {
+          if (e.code === "Escape") { closeLightbox(); return; }
+          if (e.code === "ArrowRight") { selectShot(shotIdx + 1); return; }
+          if (e.code === "ArrowLeft")  { selectShot(shotIdx - 1); return; }
+        }
+        if (e.code === "KeyT" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          cycleTheme();
+        }
+        const entry = codeToCap.get(e.code);
+        if (entry) {
+          activeBits.add(entry.bit);
+          entry.cap.classList.add("pressed");
+          updateKeyHex();
+        }
+      });
+      window.addEventListener("keyup", (e) => {
+        const entry = codeToCap.get(e.code);
+        if (entry) {
+          activeBits.delete(entry.bit);
+          entry.cap.classList.remove("pressed");
+          updateKeyHex();
+        }
+      });
+
+      // Copy buttons
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+          navigator.clipboard.writeText(text).then(() => {
+            const old = btn.textContent;
+            btn.textContent = "COPIED";
+            setTimeout(() => { btn.textContent = old; }, 1200);
+          });
+        });
+      });
+
+      // Layer-0 Procedural Background Canvas (Parallax Stars / Neon Grid / Clean)
+      const bgCanvas = document.getElementById("bg-canvas");
+      const bgCtx = bgCanvas.getContext("2d");
+      let stars = [];
+      let gridPhase = 0;
+
+      function resizeBg() {
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+        stars = Array.from({ length: 110 }, (_, i) => ({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          speed: 0.15 + (i % 3) * 0.25,
+          size: (i % 7 === 0) ? 3 : 2,
+          hueIdx: [0, 3, 4, 10, 13][i % 5]
+        }));
+      }
+      window.addEventListener("resize", resizeBg);
+      resizeBg();
+
+      function tickBg() {
+        const w = bgCanvas.width, h = bgCanvas.height;
+        bgCtx.clearRect(0, 0, w, h);
+        const pal = FG_PALETTES[themeIdx];
+
+        if (bgfxIdx === 0) {
+          for (const s of stars) {
+            s.x -= s.speed;
+            if (s.x < -4) { s.x = w + 4; s.y = Math.random() * h; }
+            bgCtx.fillStyle = pal[s.hueIdx][themeIdx === 3 ? 1 : 2];
+            bgCtx.globalAlpha = themeIdx === 3 ? 0.28 : 0.45;
+            bgCtx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+          }
+        } else if (bgfxIdx === 1) {
+          gridPhase = (gridPhase + 0.6) % 48;
+          bgCtx.strokeStyle = pal[3][1];
+          bgCtx.globalAlpha = themeIdx === 3 ? 0.16 : 0.14;
+          bgCtx.lineWidth = 1;
+          for (let x = 0; x < w; x += 48) {
+            bgCtx.beginPath(); bgCtx.moveTo(x, 0); bgCtx.lineTo(x, h); bgCtx.stroke();
+          }
+          for (let y = gridPhase; y < h; y += 48) {
+            bgCtx.beginPath(); bgCtx.moveTo(0, y); bgCtx.lineTo(w, y); bgCtx.stroke();
+          }
+        }
+        bgCtx.globalAlpha = 1;
+        requestAnimationFrame(tickBg);
+      }
+
+      applyHardwareState();
+      tickBg();
+    })();
+  </script>
+</body>
+</html>

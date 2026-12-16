@@ -180,5 +180,6 @@ sgames/
 
 Copyright (c) 2026 Wuqiong Zhao `<wqzhao@ucsd.edu>`. Licensed under **GPL-3.0-or-later** — see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+- **Interactive Showcase (GitHub Pages):** [https://siderix.github.io/sgames/](https://siderix.github.io/sgames/)
 - **Siderix:** [https://siderix.io](https://siderix.io)
 - **SORU (5G O-RU Compiled with Siderix):** [https://github.com/siderix/soru](https://github.com/siderix/soru)
