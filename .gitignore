@@ -4,20 +4,32 @@ build/
 xsim.dir/
 *.jou
 *.log
+*.pb
 *.str
+*.wdb
+*.vcd
 *.dcp
 *.bit
 *.hwh
 *.xsa
+*.rpt
+!docs/reports/*.rpt
+webtalk*
+vivado*.backup.*
+clockInfo.txt
 
-# Rust / Cargo
-target/
-
-# Python
+# Python caches & virtual environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
+venv/
 
-# OS / Editor
+# OS / editor artifacts
 .DS_Store
+Thumbs.db
 *.swp
+*.swo
+*~
+.vscode/
+.idea/

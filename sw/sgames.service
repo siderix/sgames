@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (c) 2026 Wuqiong Zhao <wqzhao@ucsd.edu>
+
+[Unit]
+Description=SGAMES Full-HD 1080p30 FPGA Arcade Console (USB-HID Forwarder)
+After=bootpy.service local-fs.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sgames
+Environment=XILINX_XRT=/usr
+ExecStart=/usr/local/share/pynq-venv/bin/python3 /opt/sgames/sgames_kbd.py --status
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

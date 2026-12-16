@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec 16 15:11:16 2026
+| Host         : build-host
+| Command      : report_cdc -details -file docs/reports/cdc.rpt
+| Design       : pynq_z2_sgames_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID     Severity  Count  Description
+-----  --------  -----  ------------------------------------------
+CDC-3  Info          6  1-bit synchronized with ASYNC_REG property
+
+Source Clock: input port clock
+Destination Clock: clk_out1_pynq_z2_sgames_vid_clk_0
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                 Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  ------------------------------------------  -----  ----------  -------------  ---------------------------------------------
+  1  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  PB_0           pynq_z2_sgames_i/btn_sync/inst/sync0_reg[0]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  PB_1           pynq_z2_sgames_i/btn_sync/inst/sync0_reg[1]/D
+  3  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  PB_2           pynq_z2_sgames_i/btn_sync/inst/sync0_reg[2]/D
+  4  CDC-3  Info      1-bit synchronized with ASYNC_REG property      2  False Path  PB_3           pynq_z2_sgames_i/btn_sync/inst/sync0_reg[3]/D
+  5  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  False Path  SW_0           pynq_z2_sgames_i/sw_sync/inst/sync0_reg[0]/D
+  6  CDC-3  Info      1-bit synchronized with ASYNC_REG property      3  False Path  SW_1           pynq_z2_sgames_i/sw_sync/inst/sync0_reg[1]/D
+

@@ -1,0 +1,1023 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec 16 15:11:16 2026
+| Host         : build-host
+| Command      : report_timing_summary -report_unconstrained -check_timing_verbose -file docs/reports/timing_summary.rpt
+| Design       : pynq_z2_sgames_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (6)
+6. checking no_output_delay (14)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (6)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 6 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+PB_0
+PB_1
+PB_2
+PB_3
+SW_0
+SW_1
+
+
+6. checking no_output_delay (14)
+--------------------------------
+ There are 4 ports with no output delay specified. (HIGH)
+
+HDMI_CLK_P
+HDMI_DATA_P[0]
+HDMI_DATA_P[1]
+HDMI_DATA_P[2]
+
+ There are 10 ports with no output delay but user has a false path constraint (MEDIUM)
+
+LED[0]
+LED[1]
+LED[2]
+LED[3]
+RGBLED[0]
+RGBLED[1]
+RGBLED[2]
+RGBLED[3]
+RGBLED[4]
+RGBLED[5]
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.403        0.000                      0                36818        0.011        0.000                      0                36818        0.538        0.000                       0                 17589  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                                Waveform(ns)         Period(ns)      Frequency(MHz)
+-----                                ------------         ----------      --------------
+clk_fpga_0                           {0.000 5.000}        10.000          100.000         
+  clk_out1_pynq_z2_sgames_vid_clk_0  {0.000 6.734}        13.468          74.250          
+  clk_out2_pynq_z2_sgames_vid_clk_0  {0.000 1.347}        2.694           371.250         
+  clkfbout_pynq_z2_sgames_vid_clk_0  {0.000 25.000}       50.000          20.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                                    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                                    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_fpga_0                                                                                                                                                                             3.000        0.000                       0                     2  
+  clk_out1_pynq_z2_sgames_vid_clk_0        0.403        0.000                      0                36818        0.011        0.000                      0                36818        5.484        0.000                       0                 17574  
+  clk_out2_pynq_z2_sgames_vid_clk_0                                                                                                                                                    0.538        0.000                       0                    10  
+  clkfbout_pynq_z2_sgames_vid_clk_0                                                                                                                                                   47.845        0.000                       0                     3  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                         From Clock                         To Clock                         
+----------                         ----------                         --------                         
+(none)                             clk_out1_pynq_z2_sgames_vid_clk_0                                     
+(none)                                                                clk_out1_pynq_z2_sgames_vid_clk_0  
+(none)                             clk_out1_pynq_z2_sgames_vid_clk_0  clk_out1_pynq_z2_sgames_vid_clk_0  
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group                         From Clock                         To Clock                         
+----------                         ----------                         --------                         
+(none)                             clk_out2_pynq_z2_sgames_vid_clk_0                                     
+(none)                                                                clk_out1_pynq_z2_sgames_vid_clk_0  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        3.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_fpga_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0] }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     BUFG/I             n/a            2.155         10.000      7.845      BUFGCTRL_X0Y16   pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/I
+Max Period        n/a     MMCME2_ADV/CLKIN1  n/a            100.000       10.000      90.000     MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1  n/a            2.000         5.000       3.000      MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+  To Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.403ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.011ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        5.484ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.403ns  (required time - arrival time)
+  Source:                 pynq_z2_sgames_i/sgames_core/inst/blk5000003_r0_first_q_reg/C
+                            (rising edge-triggered cell FDSE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             clk_out1_pynq_z2_sgames_vid_clk_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            13.468ns  (clk_out1_pynq_z2_sgames_vid_clk_0 rise@13.468ns - clk_out1_pynq_z2_sgames_vid_clk_0 rise@0.000ns)
+  Data Path Delay:        12.812ns  (logic 5.469ns (42.688%)  route 7.343ns (57.312%))
+  Logic Levels:           17  (CARRY4=10 LUT2=1 LUT3=2 LUT4=2 LUT6=2)
+  Clock Path Skew:        -0.079ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.881ns = ( 16.349 - 13.468 ) 
+    Source Clock Delay      (SCD):    3.207ns
+    Clock Pessimism Removal (CPR):    0.247ns
+  Clock Uncertainty:      0.203ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.806     3.100    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.793    -0.693 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.889     1.196    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101     1.297 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.910     3.207    pynq_z2_sgames_i/sgames_core/inst/clk
+    SLICE_X65Y106        FDSE                                         r  pynq_z2_sgames_i/sgames_core/inst/blk5000003_r0_first_q_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y106        FDSE (Prop_fdse_C_Q)         0.456     3.663 f  pynq_z2_sgames_i/sgames_core/inst/blk5000003_r0_first_q_reg/Q
+                         net (fo=24, routed)          1.254     4.917    pynq_z2_sgames_i/sgames_core/inst/bank_0/blk5000003_r0_first_q
+    SLICE_X56Y118        LUT3 (Prop_lut3_I0_O)        0.152     5.069 f  pynq_z2_sgames_i/sgames_core/inst/bank_0/arch_r9163[31]_i_3/O
+                         net (fo=126, routed)         0.866     5.934    pynq_z2_sgames_i/sgames_core/inst/bank_0_n_589
+    SLICE_X52Y119        LUT4 (Prop_lut4_I0_O)        0.332     6.266 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4540[5]_i_2/O
+                         net (fo=6, routed)           0.716     6.982    pynq_z2_sgames_i/sgames_core/inst/initial_r4533_read[5]
+    SLICE_X54Y118        CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.550     7.532 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     7.532    pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[7]_i_2_n_0
+    SLICE_X54Y119        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.847 f  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_2/O[3]
+                         net (fo=7, routed)           0.769     8.615    pynq_z2_sgames_i/sgames_core/inst/p_0_in5_out[11]
+    SLICE_X59Y120        LUT2 (Prop_lut2_I0_O)        0.307     8.922 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4539[10]_i_24/O
+                         net (fo=1, routed)           0.000     8.922    pynq_z2_sgames_i/sgames_core/inst/arch_r4539[10]_i_24_n_0
+    SLICE_X59Y120        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     9.472 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_13/CO[3]
+                         net (fo=1, routed)           0.000     9.472    pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_13_n_0
+    SLICE_X59Y121        CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     9.743 f  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_3/CO[0]
+                         net (fo=45, routed)          0.688    10.432    pynq_z2_sgames_i/sgames_core/inst/direct_out_b5000183_c0_s11_use_e0_exclude_c0_s11
+    SLICE_X59Y118        LUT3 (Prop_lut3_I1_O)        0.373    10.805 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4539[10]_i_26/O
+                         net (fo=1, routed)           0.486    11.290    pynq_z2_sgames_i/sgames_core/inst/arch_r4539[10]_i_26_n_0
+    SLICE_X60Y117        CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.580    11.870 r  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_14/CO[3]
+                         net (fo=1, routed)           0.000    11.870    pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_14_n_0
+    SLICE_X60Y118        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    12.027 f  pynq_z2_sgames_i/sgames_core/inst/arch_r4539_reg[10]_i_4/CO[1]
+                         net (fo=35, routed)          0.712    12.739    pynq_z2_sgames_i/sgames_core/inst/direct_out_b5000183_c0_s18_use_e0_exclude_c0_s18
+    SLICE_X59Y116        LUT6 (Prop_lut6_I1_O)        0.329    13.068 r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_i_95/O
+                         net (fo=1, routed)           0.513    13.581    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_i_95_n_0
+    SLICE_X57Y116        CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507    14.088 r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_68/CO[3]
+                         net (fo=1, routed)           0.000    14.088    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_68_n_0
+    SLICE_X57Y117        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.202 r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_49/CO[3]
+                         net (fo=1, routed)           0.000    14.202    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_49_n_0
+    SLICE_X57Y118        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.316 r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_31/CO[3]
+                         net (fo=1, routed)           0.000    14.316    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_31_n_0
+    SLICE_X57Y119        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    14.430 f  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_28/CO[3]
+                         net (fo=1, routed)           0.749    15.179    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg_i_28_n_0
+    SLICE_X59Y122        LUT4 (Prop_lut4_I0_O)        0.124    15.303 f  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_i_6/O
+                         net (fo=1, routed)           0.591    15.895    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_i_6_n_0
+    SLICE_X59Y123        LUT6 (Prop_lut6_I4_O)        0.124    16.019 r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_i_1/O
+                         net (fo=1, routed)           0.000    16.019    pynq_z2_sgames_i/sgames_core/inst/direct_out_b5000183_c0_s30_use_e0_exclude_c0_s30
+    SLICE_X59Y123        FDRE                                         r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                     13.468    13.468 r  
+    PS7_X0Y0             PS7                          0.000    13.468 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    14.556    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    14.647 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.612    16.260    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.425    12.834 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.725    14.559    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    14.650 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.699    16.349    pynq_z2_sgames_i/sgames_core/inst/clk
+    SLICE_X59Y123        FDRE                                         r  pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg/C
+                         clock pessimism              0.247    16.596    
+                         clock uncertainty           -0.203    16.393    
+    SLICE_X59Y123        FDRE (Setup_fdre_C_D)        0.029    16.422    pynq_z2_sgames_i/sgames_core/inst/lreg_b5000183_c0_s30_30_reg
+  -------------------------------------------------------------------
+                         required time                         16.422    
+                         arrival time                         -16.019    
+  -------------------------------------------------------------------
+                         slack                                  0.403    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.011ns  (arrival time - required time)
+  Source:                 pynq_z2_sgames_i/sgames_video/inst/endpoint20_storage/generic_fifo.mem_no_init.mem_reg[19]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[19]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             clk_out1_pynq_z2_sgames_vid_clk_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_out1_pynq_z2_sgames_vid_clk_0 rise@0.000ns - clk_out1_pynq_z2_sgames_vid_clk_0 rise@0.000ns)
+  Data Path Delay:        0.348ns  (logic 0.141ns (40.524%)  route 0.207ns (59.476%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.267ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.184ns
+    Source Clock Delay      (SCD):    0.882ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.597     0.933    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.150    -0.217 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.529     0.312    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.338 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.544     0.882    pynq_z2_sgames_i/sgames_video/inst/endpoint20_storage/clk
+    SLICE_X51Y71         FDRE                                         r  pynq_z2_sgames_i/sgames_video/inst/endpoint20_storage/generic_fifo.mem_no_init.mem_reg[19]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y71         FDRE (Prop_fdre_C_Q)         0.141     1.023 r  pynq_z2_sgames_i/sgames_video/inst/endpoint20_storage/generic_fifo.mem_no_init.mem_reg[19]/Q
+                         net (fo=1, routed)           0.207     1.230    pynq_z2_sgames_i/board_io_latch/inst/s_axis_tdata[19]
+    SLICE_X49Y69         FDRE                                         r  pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[19]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.864     1.230    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.467    -0.237 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.576     0.339    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     0.368 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.816     1.184    pynq_z2_sgames_i/board_io_latch/inst/clk
+    SLICE_X49Y69         FDRE                                         r  pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[19]/C
+                         clock pessimism             -0.035     1.149    
+    SLICE_X49Y69         FDRE (Hold_fdre_C_D)         0.070     1.219    pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[19]
+  -------------------------------------------------------------------
+                         required time                         -1.219    
+                         arrival time                           1.230    
+  -------------------------------------------------------------------
+                         slack                                  0.011    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out1_pynq_z2_sgames_vid_clk_0
+Waveform(ns):       { 0.000 6.734 }
+Period(ns):         13.468
+Sources:            { pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.944         13.468      10.524     RAMB36_X3Y20     pynq_z2_sgames_i/sgames_core/inst/bank_0/gen_tdp_bank.gen_xpm_tdp.xpm_tdp/xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg/CLKARDCLK
+Max Period        n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       13.468      199.892    MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+Low Pulse Width   Slow    RAMD64E/CLK         n/a            1.250         6.734       5.484      SLICE_X86Y144    pynq_z2_sgames_i/sgames_video/inst/bank_258/gen_write_lane[0].mem_reg_0_63_0_2/RAMA/CLK
+High Pulse Width  Slow    RAMD64E/CLK         n/a            1.250         6.734       5.484      SLICE_X86Y144    pynq_z2_sgames_i/sgames_video/inst/bank_258/gen_write_lane[0].mem_reg_0_63_0_2/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_out2_pynq_z2_sgames_vid_clk_0
+  To Clock:  clk_out2_pynq_z2_sgames_vid_clk_0
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack        0.538ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_out2_pynq_z2_sgames_vid_clk_0
+Waveform(ns):       { 0.000 1.347 }
+Period(ns):         2.694
+Sources:            { pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT1 }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            2.155         2.694       0.538      BUFGCTRL_X0Y1    pynq_z2_sgames_i/vid_clk/inst/clkout2_buf/I
+Max Period  n/a     MMCME2_ADV/CLKOUT1  n/a            213.360       2.694       210.666    MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clkfbout_pynq_z2_sgames_vid_clk_0
+  To Clock:  clkfbout_pynq_z2_sgames_vid_clk_0
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       47.845ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clkfbout_pynq_z2_sgames_vid_clk_0
+Waveform(ns):       { 0.000 25.000 }
+Period(ns):         50.000
+Sources:            { pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKFBOUT }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            2.155         50.000      47.845     BUFGCTRL_X0Y2    pynq_z2_sgames_i/vid_clk/inst/clkf_buf/I
+Max Period  n/a     MMCME2_ADV/CLKFBIN  n/a            100.000       50.000      50.000     MMCME2_ADV_X1Y0  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKFBIN
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+  To Clock:  
+
+Max Delay            10 Endpoints
+Min Delay            10 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/leds_latch/inst/data_out_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            RGBLED[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.303ns  (logic 4.092ns (43.987%)  route 5.211ns (56.013%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.806     3.100    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.793    -0.693 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.889     1.196    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101     1.297 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.716     3.013    pynq_z2_sgames_i/leds_latch/inst/clk
+    SLICE_X67Y59         FDRE                                         r  pynq_z2_sgames_i/leds_latch/inst/data_out_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y59         FDRE (Prop_fdre_C_Q)         0.419     3.432 r  pynq_z2_sgames_i/leds_latch/inst/data_out_reg[7]/Q
+                         net (fo=1, routed)           5.211     8.643    RGBLED_OBUF[3]
+    G14                  OBUF (Prop_obuf_I_O)         3.673    12.316 r  RGBLED_OBUF[3]_inst/O
+                         net (fo=0)                   0.000    12.316    RGBLED[3]
+    G14                                                               r  RGBLED[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/leds_latch/inst/data_out_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            LED[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.776ns  (logic 1.399ns (50.398%)  route 1.377ns (49.602%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.597     0.933    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.150    -0.217 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.529     0.312    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.338 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.580     0.918    pynq_z2_sgames_i/leds_latch/inst/clk
+    SLICE_X67Y59         FDRE                                         r  pynq_z2_sgames_i/leds_latch/inst/data_out_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X67Y59         FDRE (Prop_fdre_C_Q)         0.141     1.059 r  pynq_z2_sgames_i/leds_latch/inst/data_out_reg[1]/Q
+                         net (fo=1, routed)           1.377     2.435    LED_OBUF[1]
+    P14                  OBUF (Prop_obuf_I_O)         1.258     3.693 r  LED_OBUF[1]_inst/O
+                         net (fo=0)                   0.000     3.693    LED[1]
+    P14                                                               r  LED[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+
+Max Delay             8 Endpoints
+Min Delay             8 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 SW_0
+                            (input port)
+  Destination:            pynq_z2_sgames_i/sw_sync/inst/sync0_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        5.943ns  (logic 1.542ns (25.951%)  route 4.401ns (74.049%))
+  Logic Levels:           1  (IBUF=1)
+  Clock Path Skew:        2.720ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.720ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    M20                                               0.000     0.000 r  SW_0 (IN)
+                         net (fo=0)                   0.000     0.000    SW_0
+    M20                  IBUF (Prop_ibuf_I_O)         1.542     1.542 r  SW_0_IBUF_inst/O
+                         net (fo=1, routed)           4.401     5.943    pynq_z2_sgames_i/sw_sync/inst/D[0]
+    SLICE_X61Y63         FDRE                                         r  pynq_z2_sgames_i/sw_sync/inst/sync0_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.612     2.791    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.425    -0.634 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.725     1.091    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     1.182 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.538     2.720    pynq_z2_sgames_i/sw_sync/inst/clk
+    SLICE_X61Y63         FDRE                                         r  pynq_z2_sgames_i/sw_sync/inst/sync0_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/ps/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.838ns  (logic 0.045ns (5.368%)  route 0.793ns (94.632%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=3, routed)           0.793     0.793    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ext_reset_in
+    SLICE_X37Y74         LUT1 (Prop_lut1_I0_O)        0.045     0.838 r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT_i_1/O
+                         net (fo=1, routed)           0.000     0.838    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/src_in
+    SLICE_X37Y74         FDRE                                         r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.864     1.230    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.467    -0.237 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.576     0.339    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     0.368 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.810     1.178    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/dest_clk
+    SLICE_X37Y74         FDRE                                         r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/syncstages_ff_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+  To Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+
+Max Delay           313 Endpoints
+Min Delay           313 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/sys_rst/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX/syncstages_ff_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        8.091ns  (logic 0.609ns (7.527%)  route 7.482ns (92.473%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Path Skew:        -0.681ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.676ns
+    Source Clock Delay      (SCD):    3.357ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.203ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.806     3.100    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.793    -0.693 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.889     1.196    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.101     1.297 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       2.060     3.357    pynq_z2_sgames_i/sys_rst/U0/slowest_sync_clk
+    SLICE_X113Y145       FDRE                                         r  pynq_z2_sgames_i/sys_rst/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X113Y145       FDRE (Prop_fdre_C_Q)         0.456     3.813 f  pynq_z2_sgames_i/sys_rst/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N/Q
+                         net (fo=62, routed)          6.827    10.640    pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/aresetn
+    SLICE_X35Y54         LUT1 (Prop_lut1_I0_O)        0.153    10.793 r  pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX_i_1/O
+                         net (fo=1, routed)           0.655    11.448    pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX/src_in
+    SLICE_X33Y48         FDRE                                         r  pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX/syncstages_ff_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.612     2.791    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.425    -0.634 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.725     1.091    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     1.182 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.493     2.676    pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX/dest_clk
+    SLICE_X33Y48         FDRE                                         r  pynq_z2_sgames_i/ctrl_ic/inst/clk_map/psr_aclk/U0/EXT_LPF/ACTIVE_LOW_AUX.ACT_LO_AUX/syncstages_ff_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Destination:            pynq_z2_sgames_i/sys_gpio/U0/gpio_core_1/Dual.INPUT_DOUBLE_REGS5/syncstages_ff_reg[0][26]/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.237ns  (logic 0.128ns (54.058%)  route 0.109ns (45.942%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.297ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.179ns
+    Source Clock Delay      (SCD):    0.882ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Clock Uncertainty:      0.203ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.597     0.933    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.150    -0.217 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.529     0.312    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026     0.338 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.544     0.882    pynq_z2_sgames_i/board_io_latch/inst/clk
+    SLICE_X52Y71         FDRE                                         r  pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y71         FDRE (Prop_fdre_C_Q)         0.128     1.010 r  pynq_z2_sgames_i/board_io_latch/inst/data_out_reg[26]/Q
+                         net (fo=1, routed)           0.109     1.118    pynq_z2_sgames_i/sys_gpio/U0/gpio_core_1/Dual.INPUT_DOUBLE_REGS5/async_path_bit[26]
+    SLICE_X53Y70         FDRE                                         r  pynq_z2_sgames_i/sys_gpio/U0/gpio_core_1/Dual.INPUT_DOUBLE_REGS5/syncstages_ff_reg[0][26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.864     1.230    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.467    -0.237 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.576     0.339    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     0.368 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.811     1.179    pynq_z2_sgames_i/sys_gpio/U0/gpio_core_1/Dual.INPUT_DOUBLE_REGS5/dest_clk
+    SLICE_X53Y70         FDRE                                         r  pynq_z2_sgames_i/sys_gpio/U0/gpio_core_1/Dual.INPUT_DOUBLE_REGS5/syncstages_ff_reg[0][26]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_out2_pynq_z2_sgames_vid_clk_0
+  To Clock:  
+
+Max Delay             8 Endpoints
+Min Delay             8 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[3].u_m/CLK
+                            (rising edge-triggered cell OSERDESE2 clocked by clk_out2_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@1.347ns period=2.694ns})
+  Destination:            HDMI_CLK_N
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.420ns  (logic 2.419ns (99.959%)  route 0.001ns (0.041%))
+  Logic Levels:           1  (OBUFDS=1)
+  Clock Uncertainty:      0.471ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.292ns
+    Phase Error              (PE):    0.323ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out2_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.806     3.100    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.793    -0.693 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           1.889     1.196    pynq_z2_sgames_i/vid_clk/inst/clk_out2_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.101     1.297 r  pynq_z2_sgames_i/vid_clk/inst/clkout2_buf/O
+                         net (fo=8, routed)           2.066     3.363    pynq_z2_sgames_i/hdmi_serdes/inst/clk_ser
+    OLOGIC_X1Y128        OSERDESE2                                    r  pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[3].u_m/CLK
+  -------------------------------------------------------------------    -------------------
+    OLOGIC_X1Y128        OSERDESE2 (Prop_oserdese2_CLK_OQ)
+                                                      0.472     3.835 r  pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[3].u_m/OQ
+                         net (fo=1, routed)           0.001     3.836    pynq_z2_sgames_i/hdmi_serdes/inst/ser_out_3
+    L16                  OBUFDS (Prop_obufds_I_OB)    1.947     5.784 r  pynq_z2_sgames_i/hdmi_serdes/inst/u_clk/OB
+                         net (fo=0)                   0.000     5.784    HDMI_CLK_N
+    L17                                                               r  HDMI_CLK_N (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[0].u_m/CLK
+                            (rising edge-triggered cell OSERDESE2 clocked by clk_out2_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@1.347ns period=2.694ns})
+  Destination:            HDMI_DATA_P[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.984ns  (logic 0.983ns (99.898%)  route 0.001ns (0.102%))
+  Logic Levels:           1  (OBUFDS=1)
+  Clock Uncertainty:      0.471ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.292ns
+    Phase Error              (PE):    0.323ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out2_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.597     0.933    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -1.150    -0.217 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.529     0.312    pynq_z2_sgames_i/vid_clk/inst/clk_out2_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026     0.338 r  pynq_z2_sgames_i/vid_clk/inst/clkout2_buf/O
+                         net (fo=8, routed)           0.704     1.042    pynq_z2_sgames_i/hdmi_serdes/inst/clk_ser
+    OLOGIC_X1Y126        OSERDESE2                                    r  pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[0].u_m/CLK
+  -------------------------------------------------------------------    -------------------
+    OLOGIC_X1Y126        OSERDESE2 (Prop_oserdese2_CLK_OQ)
+                                                      0.177     1.219 r  pynq_z2_sgames_i/hdmi_serdes/inst/g_ser[0].u_m/OQ
+                         net (fo=1, routed)           0.001     1.220    pynq_z2_sgames_i/hdmi_serdes/inst/ser_out_0
+    K17                  OBUFDS (Prop_obufds_I_O)     0.806     2.026 r  pynq_z2_sgames_i/hdmi_serdes/inst/u_d0/O
+                         net (fo=0)                   0.000     2.026    HDMI_DATA_P[0]
+    K17                                                               r  HDMI_DATA_P[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_out1_pynq_z2_sgames_vid_clk_0
+
+Max Delay             2 Endpoints
+Min Delay             2 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/LOCKED
+                            (internal pin)
+  Destination:            pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/lpf_int_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.800ns  (logic 0.124ns (2.583%)  route 4.676ns (97.417%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y0      MMCME2_ADV                   0.000     0.000 f  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/LOCKED
+                         net (fo=2, routed)           4.676     4.676    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/dcm_locked
+    SLICE_X43Y77         LUT4 (Prop_lut4_I0_O)        0.124     4.800 r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/lpf_int0/O
+                         net (fo=1, routed)           0.000     4.800    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/lpf_int0__0
+    SLICE_X43Y77         FDRE                                         r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/lpf_int_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           1.612     2.791    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.425    -0.634 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.725     1.091    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091     1.182 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       1.468     2.650    pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/slowest_sync_clk
+    SLICE_X43Y77         FDRE                                         r  pynq_z2_sgames_i/core_rst_proc/U0/EXT_LPF/lpf_int_reg/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/LOCKED
+                            (internal pin)
+  Destination:            pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/lpf_int_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk_out1_pynq_z2_sgames_vid_clk_0  {rise@0.000ns fall@6.734ns period=13.468ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        1.759ns  (logic 0.045ns (2.558%)  route 1.714ns (97.442%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Uncertainty:      0.525ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.401ns
+    Phase Error              (PE):    0.323ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y0      MMCME2_ADV                   0.000     0.000 f  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/LOCKED
+                         net (fo=2, routed)           1.714     1.714    pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/dcm_locked
+    SLICE_X113Y148       LUT4 (Prop_lut4_I0_O)        0.045     1.759 r  pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/lpf_int0/O
+                         net (fo=1, routed)           0.000     1.759    pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/lpf_int0__0
+    SLICE_X113Y148       FDRE                                         r  pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/lpf_int_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_pynq_z2_sgames_vid_clk_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  pynq_z2_sgames_i/ps/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    pynq_z2_sgames_i/ps/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  pynq_z2_sgames_i/ps/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=1, routed)           0.864     1.230    pynq_z2_sgames_i/vid_clk/inst/clk_in1
+    MMCME2_ADV_X1Y0      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -1.467    -0.237 r  pynq_z2_sgames_i/vid_clk/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.576     0.339    pynq_z2_sgames_i/vid_clk/inst/clk_out1_pynq_z2_sgames_vid_clk_0
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029     0.368 r  pynq_z2_sgames_i/vid_clk/inst/clkout1_buf/O
+                         net (fo=17577, routed)       0.997     1.365    pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/slowest_sync_clk
+    SLICE_X113Y148       FDRE                                         r  pynq_z2_sgames_i/sys_rst/U0/EXT_LPF/lpf_int_reg/C
+
+
+
+
+

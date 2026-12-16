@@ -1,0 +1,128 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Dec 16 15:11:09 2026
+| Host         : build-host
+| Command      : report_utilization -hierarchical -file docs/reports/utilization.rpt
+| Design       : pynq_z2_sgames_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                      Instance                     |                                           Module                                           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| pynq_z2_sgames_wrapper                            |                                                                                      (top) |      21718 |      21195 |     520 |    3 | 16588 |     13 |      8 |          0 |
+|   (pynq_z2_sgames_wrapper)                        |                                                                                      (top) |          0 |          0 |       0 |    0 |     0 |      0 |      0 |          0 |
+|   pynq_z2_sgames_i                                |                                                                             pynq_z2_sgames |      21718 |      21195 |     520 |    3 | 16588 |     13 |      8 |          0 |
+|     sys_gpio                                      |                                                                  pynq_z2_sgames_sys_gpio_0 |        129 |        129 |       0 |    0 |   542 |      0 |      0 |          0 |
+|       U0                                          |                                                         pynq_z2_sgames_sys_gpio_0_axi_gpio |        129 |        129 |       0 |    0 |   542 |      0 |      0 |          0 |
+|         gpio_core_1                               |                                                        pynq_z2_sgames_sys_gpio_0_GPIO_Core |         66 |         66 |       0 |    0 |   450 |      0 |      0 |          0 |
+|           (gpio_core_1)                           |                                                        pynq_z2_sgames_sys_gpio_0_GPIO_Core |         66 |         66 |       0 |    0 |   194 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS4                 |                                          pynq_z2_sgames_sys_gpio_0_xpm_cdc_array_single__1 |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS5                 |                                             pynq_z2_sgames_sys_gpio_0_xpm_cdc_array_single |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                           |                                                    pynq_z2_sgames_sys_gpio_0_axi_lite_ipif |         63 |         63 |       0 |    0 |    58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)                    |                                                 pynq_z2_sgames_sys_gpio_0_slave_attachment |         19 |         19 |       0 |    0 |    52 |      0 |      0 |          0 |
+|     ctrl_ic                                       |                                                                   pynq_z2_sgames_ctrl_ic_0 |        847 |        846 |       0 |    1 |   869 |      0 |      0 |          0 |
+|       inst                                        |                                                           pynq_z2_sgames_ctrl_ic_0_bd_ba38 |        847 |        846 |       0 |    1 |   869 |      0 |      0 |          0 |
+|         s00_entry_pipeline                        |                                     pynq_z2_sgames_ctrl_ic_0_s00_entry_pipeline_imp_NF2177 |        417 |        417 |       0 |    0 |   442 |      0 |      0 |          0 |
+|           s00_mmu                                 |                                                  pynq_z2_sgames_ctrl_ic_0_bd_ba38_s00mmu_0 |        190 |        190 |       0 |    0 |   223 |      0 |      0 |          0 |
+|             inst                                  |                                                pynq_z2_sgames_ctrl_ic_0_sc_mmu_v1_0_16_top |        190 |        190 |       0 |    0 |   223 |      0 |      0 |          0 |
+|               gen_endpoint.decerr_slave_inst      |                                       pynq_z2_sgames_ctrl_ic_0_sc_mmu_v1_0_16_decerr_slave |         62 |         62 |       0 |    0 |    41 |      0 |      0 |          0 |
+|               ar_reg_stall                        |                      pynq_z2_sgames_ctrl_ic_0_sc_util_v1_0_4_axi_reg_stall__parameterized0 |         47 |         47 |       0 |    0 |    78 |      0 |      0 |          0 |
+|               aw_reg_stall                        |                   pynq_z2_sgames_ctrl_ic_0_sc_util_v1_0_4_axi_reg_stall__parameterized0_18 |         44 |         44 |       0 |    0 |    78 |      0 |      0 |          0 |
+|           s00_si_converter                        |                                                  pynq_z2_sgames_ctrl_ic_0_bd_ba38_s00sic_0 |        220 |        220 |       0 |    0 |   187 |      0 |      0 |          0 |
+|             inst                                  |                                       pynq_z2_sgames_ctrl_ic_0_sc_si_converter_v1_0_16_top |        220 |        220 |       0 |    0 |   187 |      0 |      0 |          0 |
+|               gen_axilite_conv.axilite_conv_inst  |                              pynq_z2_sgames_ctrl_ic_0_sc_si_converter_v1_0_16_axilite_conv |        218 |        218 |       0 |    0 |   183 |      0 |      0 |          0 |
+|         switchboards                              |                                           pynq_z2_sgames_ctrl_ic_0_switchboards_imp_BP3NA5 |        229 |        229 |       0 |    0 |   191 |      0 |      0 |          0 |
+|           i_nodes                                 |                                               pynq_z2_sgames_ctrl_ic_0_i_nodes_imp_1U1WFJ9 |        131 |        131 |       0 |    0 |   191 |      0 |      0 |          0 |
+|             i_r_node                              |                                                     pynq_z2_sgames_ctrl_ic_0_bd_ba38_rni_0 |         43 |         43 |       0 |    0 |    69 |      0 |      0 |          0 |
+|               inst                                |                              pynq_z2_sgames_ctrl_ic_0_sc_node_v1_0_19_top__parameterized12 |         43 |         43 |       0 |    0 |    69 |      0 |      0 |          0 |
+|           r_la_out_swbd                           |                                                  pynq_z2_sgames_ctrl_ic_0_bd_ba38_routsw_0 |         96 |         96 |       0 |    0 |     0 |      0 |      0 |          0 |
+|             inst                                  |                         pynq_z2_sgames_ctrl_ic_0_sc_switchboard_v1_0_9_top__parameterized4 |         96 |         96 |       0 |    0 |     0 |      0 |      0 |          0 |
+|     kbd_gpio                                      |                                                                  pynq_z2_sgames_kbd_gpio_0 |         65 |         65 |       0 |    0 |   222 |      0 |      0 |          0 |
+|       U0                                          |                                                         pynq_z2_sgames_kbd_gpio_0_axi_gpio |         65 |         65 |       0 |    0 |   222 |      0 |      0 |          0 |
+|         gpio_core_1                               |                                                        pynq_z2_sgames_kbd_gpio_0_GPIO_Core |          2 |          2 |       0 |    0 |   130 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                           |                                                    pynq_z2_sgames_kbd_gpio_0_axi_lite_ipif |         63 |         63 |       0 |    0 |    58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)                    |                                                 pynq_z2_sgames_kbd_gpio_0_slave_attachment |         19 |         19 |       0 |    0 |    52 |      0 |      0 |          0 |
+|     perf_gpio                                     |                                                                 pynq_z2_sgames_perf_gpio_0 |         95 |         95 |       0 |    0 |   318 |      0 |      0 |          0 |
+|       U0                                          |                                                        pynq_z2_sgames_perf_gpio_0_axi_gpio |         95 |         95 |       0 |    0 |   318 |      0 |      0 |          0 |
+|         gpio_core_1                               |                                                       pynq_z2_sgames_perf_gpio_0_GPIO_Core |         66 |         66 |       0 |    0 |   226 |      0 |      0 |          0 |
+|           (gpio_core_1)                           |                                                       pynq_z2_sgames_perf_gpio_0_GPIO_Core |         66 |         66 |       0 |    0 |    98 |      0 |      0 |          0 |
+|           Not_Dual.INPUT_DOUBLE_REGS3             |                                            pynq_z2_sgames_perf_gpio_0_xpm_cdc_array_single |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                           |                                                   pynq_z2_sgames_perf_gpio_0_axi_lite_ipif |         29 |         29 |       0 |    0 |    58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)                    |                                                pynq_z2_sgames_perf_gpio_0_slave_attachment |         19 |         19 |       0 |    0 |    52 |      0 |      0 |          0 |
+|     sgames_core                                   |                                                               pynq_z2_sgames_sgames_core_0 |      17166 |      17166 |       0 |    0 | 10961 |      2 |      3 |          0 |
+|       inst                                        |                                                   pynq_z2_sgames_sgames_core_0_sgames_core |      17166 |      17166 |       0 |    0 | 10961 |      2 |      3 |          0 |
+|         (inst)                                    |                                                   pynq_z2_sgames_sgames_core_0_sgames_core |       5829 |       5829 |       0 |    0 |  8051 |      0 |      0 |          0 |
+|         (bank_0)                                  |                                 pynq_z2_sgames_sgames_core_0_sgames_core__siderix_bram_tdp |       5248 |       5248 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         endpoint4_storage                         |                                 pynq_z2_sgames_sgames_core_0_sgames_core__siderix_fifo_ram |        520 |        520 |       0 |    0 |    37 |      0 |      1 |          0 |
+|         endpoint5_storage                         |                               pynq_z2_sgames_sgames_core_0_sgames_core__siderix_fifo_ram_0 |        159 |        159 |       0 |    0 |    37 |      0 |      1 |          0 |
+|         u_fu_c0_int_shift__w16__s16__u4__VLUT29_1 |              pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized3_1 |         83 |         83 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_fu_c0_int_shift__w16__s16__u4__VLUT29_2 |              pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized3_2 |         91 |         91 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_fu_c0_int_shift__w21__s21__u5__VLUT48_0 |              pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized5_3 |        125 |        125 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_fu_c0_int_shift__w31__s31__u5__VLUT70_0 |                pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized6 |         50 |         50 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_fu_c0_int_shift__w31__s31__u5__VLUT70_1 |              pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized6_4 |         60 |         60 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_fu_c0_int_shift__w31__s31__u5__VLUT70_3 |              pynq_z2_sgames_sgames_core_0_sgames_core__siderix_alu_shift__parameterized6_6 |         54 |         54 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_rr_f0_i0                                |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000005 |        199 |        199 |       0 |    0 |   193 |      0 |      0 |          0 |
+|         u_rr_f0_i1                                |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000002 |        392 |        392 |       0 |    0 |   289 |      0 |      0 |          0 |
+|         u_rr_f0_i2                                |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000003 |        566 |        566 |       0 |    0 |   540 |      0 |      0 |          0 |
+|         u_rr_f0_i3                                |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000004 |       2099 |       2099 |       0 |    0 |   845 |      0 |      1 |          0 |
+|           (u_rr_f0_i3)                            |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000004 |       1552 |       1552 |       0 |    0 |   845 |      0 |      0 |          0 |
+|           bank_3                                  |                                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_ram_sdp |        545 |        545 |       0 |    0 |     0 |      0 |      1 |          0 |
+|         u_rr_f0_i4                                |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000001 |       1097 |       1097 |       0 |    0 |   833 |      1 |      0 |          0 |
+|           (u_rr_f0_i4)                            |                  pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d1000000001 |       1070 |       1070 |       0 |    0 |   833 |      0 |      0 |          0 |
+|         u_rr_f0_i5                                |                         pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d237 |        130 |        130 |       0 |    0 |    32 |      0 |      0 |          0 |
+|         u_rr_f0_i6                                |                         pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d270 |        251 |        251 |       0 |    0 |    64 |      0 |      0 |          0 |
+|         u_rr_f0_i7                                |                         pynq_z2_sgames_sgames_core_0_sgames_core__siderix_operator_f0_d391 |        106 |        106 |       0 |    0 |    40 |      0 |      0 |          0 |
+|     sgames_video                                  |                                                              pynq_z2_sgames_sgames_video_0 |       3111 |       2591 |     520 |    0 |  2306 |     11 |      5 |          0 |
+|       inst                                        |                                                 pynq_z2_sgames_sgames_video_0_sgames_video |       3111 |       2591 |     520 |    0 |  2306 |     11 |      5 |          0 |
+|         (inst)                                    |                                                 pynq_z2_sgames_sgames_video_0_sgames_video |         88 |          0 |      88 |    0 |    13 |      0 |      0 |          0 |
+|         endpoint0_storage                         |                               pynq_z2_sgames_sgames_video_0_sgames_video__siderix_fifo_ram |         57 |         11 |      46 |    0 |    10 |      0 |      0 |          0 |
+|         endpoint1_storage                         |               pynq_z2_sgames_sgames_video_0_sgames_video__siderix_fifo_ram__parameterized0 |         82 |         10 |      72 |    0 |     7 |      0 |      0 |          0 |
+|         endpoint2_storage                         |               pynq_z2_sgames_sgames_video_0_sgames_video__siderix_fifo_ram__parameterized1 |         56 |         12 |      44 |    0 |     9 |      0 |      0 |          0 |
+|         u_rr_f0_i0                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000003_service0_start |         97 |         97 |       0 |    0 |   115 |      0 |      0 |          0 |
+|         u_rr_f0_i1                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000005_service1_start |        392 |        392 |       0 |    0 |   427 |      7 |      2 |          0 |
+|           (u_rr_f0_i1)                            | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000005_service1_start |        283 |        283 |       0 |    0 |   417 |      0 |      0 |          0 |
+|           bank_0                                  |                               pynq_z2_sgames_sgames_video_0_sgames_video__siderix_bram_tdp |        110 |        110 |       0 |    0 |    10 |      7 |      2 |          0 |
+|             gen_tdp_bank.gen_xpm_tdp.xpm_tdp      |                                            pynq_z2_sgames_sgames_video_0_xpm_memory_tdpram |         79 |         79 |       0 |    0 |    10 |      7 |      2 |          0 |
+|               xpm_memory_base_inst                |                                              pynq_z2_sgames_sgames_video_0_xpm_memory_base |         79 |         79 |       0 |    0 |    10 |      7 |      2 |          0 |
+|         u_rr_f0_i2                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000004_service2_start |        475 |        427 |      48 |    0 |   361 |      0 |      3 |          0 |
+|           (u_rr_f0_i2)                            | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000004_service2_start |        382 |        334 |      48 |    0 |   361 |      0 |      0 |          0 |
+|         u_rr_f0_i3                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000001_service3_start |        741 |        597 |     144 |    0 |   299 |      4 |      0 |          0 |
+|           (u_rr_f0_i3)                            | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000001_service3_start |        635 |        491 |     144 |    0 |   215 |      0 |      0 |          0 |
+|         u_rr_f0_i4                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000002_service4_start |        205 |        205 |       0 |    0 |   109 |      0 |      0 |          0 |
+|           (u_rr_f0_i4)                            | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000002_service4_start |         90 |         90 |       0 |    0 |   109 |      0 |      0 |          0 |
+|           bank_7                                  |                pynq_z2_sgames_sgames_video_0_sgames_video__siderix_regfile__parameterized0 |         96 |         96 |       0 |    0 |     0 |      0 |      0 |          0 |
+|         u_rr_f0_i5                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000006_service5_start |        310 |        310 |       0 |    0 |   120 |      0 |      0 |          0 |
+|         u_rr_f0_i6                                | pynq_z2_sgames_sgames_video_0_sgames_video__siderix_operator_f0_d1000000007_service6_start |        510 |        504 |       6 |    0 |   551 |      0 |      0 |          0 |
+|     stat_gpio0                                    |                                                                pynq_z2_sgames_stat_gpio0_0 |        128 |        128 |       0 |    0 |   542 |      0 |      0 |          0 |
+|       U0                                          |                                                       pynq_z2_sgames_stat_gpio0_0_axi_gpio |        128 |        128 |       0 |    0 |   542 |      0 |      0 |          0 |
+|         gpio_core_1                               |                                                      pynq_z2_sgames_stat_gpio0_0_GPIO_Core |         66 |         66 |       0 |    0 |   450 |      0 |      0 |          0 |
+|           (gpio_core_1)                           |                                                      pynq_z2_sgames_stat_gpio0_0_GPIO_Core |         66 |         66 |       0 |    0 |   194 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS4                 |                                        pynq_z2_sgames_stat_gpio0_0_xpm_cdc_array_single__1 |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS5                 |                                           pynq_z2_sgames_stat_gpio0_0_xpm_cdc_array_single |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                           |                                                  pynq_z2_sgames_stat_gpio0_0_axi_lite_ipif |         62 |         62 |       0 |    0 |    58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)                    |                                               pynq_z2_sgames_stat_gpio0_0_slave_attachment |         19 |         19 |       0 |    0 |    52 |      0 |      0 |          0 |
+|     stat_gpio1                                    |                                                                pynq_z2_sgames_stat_gpio1_0 |        128 |        128 |       0 |    0 |   542 |      0 |      0 |          0 |
+|       U0                                          |                                                       pynq_z2_sgames_stat_gpio1_0_axi_gpio |        128 |        128 |       0 |    0 |   542 |      0 |      0 |          0 |
+|         gpio_core_1                               |                                                      pynq_z2_sgames_stat_gpio1_0_GPIO_Core |         66 |         66 |       0 |    0 |   450 |      0 |      0 |          0 |
+|           (gpio_core_1)                           |                                                      pynq_z2_sgames_stat_gpio1_0_GPIO_Core |         66 |         66 |       0 |    0 |   194 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS4                 |                                        pynq_z2_sgames_stat_gpio1_0_xpm_cdc_array_single__1 |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|           Dual.INPUT_DOUBLE_REGS5                 |                                           pynq_z2_sgames_stat_gpio1_0_xpm_cdc_array_single |          0 |          0 |       0 |    0 |   128 |      0 |      0 |          0 |
+|         AXI_LITE_IPIF_I                           |                                                  pynq_z2_sgames_stat_gpio1_0_axi_lite_ipif |         62 |         62 |       0 |    0 |    58 |      0 |      0 |          0 |
+|           (I_SLAVE_ATTACHMENT)                    |                                               pynq_z2_sgames_stat_gpio1_0_slave_attachment |         19 |         19 |       0 |    0 |    52 |      0 |      0 |          0 |
++---------------------------------------------------+--------------------------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
